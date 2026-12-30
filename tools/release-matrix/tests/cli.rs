@@ -127,6 +127,32 @@ fn xml_ipa_matches_actual_values_and_hash() {
     assert_eq!(stdout, c.run().2);
 }
 #[test]
+fn independently_pinned_ipa_digest_and_legacy_shape() {
+    let c = Case::new();
+    c.baseline();
+    ipa(&c, "forest.ipa", "com.example.forest", "1.4.0", "27", false);
+    let original = fs::read(c.artifact("forest.ipa")).unwrap();
+    let expected = format!("{:x}", Sha256::digest(original));
+    let (code, legacy, _) = c.run();
+    assert_eq!(code, 0);
+    assert!(legacy["slots"][0].get("expected_sha256").is_none());
+    let path = c.dir.path().join("release.toml");
+    let mut p = fs::read_to_string(&path).unwrap();
+    p.push_str(&format!("expected_sha256='{expected}'\n"));
+    c.plan(&p);
+    let (code, report, _) = c.run();
+    assert_eq!(code, 0, "{report}");
+    assert_eq!(report["slots"][0]["expected_sha256"], expected);
+    ipa(&c, "forest.ipa", "com.example.forest", "1.4.0", "27", true);
+    let (code, report, _) = c.run();
+    assert_eq!(code, 1, "{report}");
+    assert_eq!(
+        report["slots"][0]["expected"],
+        report["slots"][0]["observed"]
+    );
+    assert!(finding(&report, "ARTIFACT_SHA256_MISMATCH"));
+}
+#[test]
 fn binary_ipa_matches_actual_values() {
     let c = Case::new();
     c.baseline();

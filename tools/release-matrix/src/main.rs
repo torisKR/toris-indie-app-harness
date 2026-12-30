@@ -48,6 +48,8 @@ struct SlotReport {
     observed: Option<Identity>,
     artifact_bytes: Option<u64>,
     artifact_sha256: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    expected_sha256: Option<String>,
     status: Status,
 }
 impl SlotReport {
@@ -61,6 +63,7 @@ impl SlotReport {
             observed: None,
             artifact_bytes: None,
             artifact_sha256: None,
+            expected_sha256: slot.expected_sha256.clone(),
             status: Status::Incomplete,
         }
     }
@@ -230,6 +233,20 @@ fn verify(plan_path: &Path, dist: &Path) -> Report {
                                 Status::Mismatch,
                             );
                         }
+                    }
+                    if slot
+                        .expected_sha256
+                        .as_ref()
+                        .is_some_and(|expected| expected != &hash)
+                    {
+                        record.status = Status::Mismatch;
+                        report.finding(
+                            "ARTIFACT_SHA256_MISMATCH",
+                            Some(&slot.id),
+                            Some(&slot.artifact),
+                            "Inspected artifact SHA-256 does not match the independently declared digest.",
+                            Status::Mismatch,
+                        );
                     }
                     hashes
                         .entry(hash.clone())

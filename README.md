@@ -4,7 +4,7 @@
 
 **Catch a wrong-app or stale mobile release candidate before handoff.** Compare a reviewed release plan with the identity and SHA-256 of the actual packaged bytes.
 
-[한국어 · English: 2분 AAB 체험 / AAB quickstart](docs/QUICKSTART.md) (도구 설치 및 최초 빌드 시간 별도 / setup and first compilation time excluded)
+[한국어 · English: 한 명령 AAB 체험 / one-command AAB quickstart](docs/QUICKSTART.md) (도구 설치 및 최초 빌드 시간 별도 / setup and first compilation time excluded)
 
 ## 먼저 실행해 보세요 / Start here
 
@@ -15,7 +15,19 @@
 | 기대 앱 ID `com.example.releasematrix` | Match · exit **0** |
 | 틀린 앱 ID `com.example.wrongapp` | `APP_ID_MISMATCH` · exit **1** |
 
-**[실제 명령 복사하기 / Run the verified commands →](docs/QUICKSTART.md#run)**
+저장소를 내려받고 루트에서 실행하세요. Python 3.10+와 Rust/Cargo(1.101.0 툴체인)가 준비되어 있으면 계획 파일을 직접 작성할 필요가 없습니다. From a checkout with these tools ready:
+
+```sh
+python3 tools/release-matrix/scripts/quick_demo.py
+```
+
+Windows PowerShell:
+
+```powershell
+py -3 tools/release-matrix/scripts/quick_demo.py
+```
+
+[최초 준비·설치·내 AAB 검사 / First setup, installation and your own AAB →](docs/QUICKSTART.md#run)
 
 이것은 지원되는 AAB/IPA의 로컬 식별 정보와 선언한 대상의 비교입니다. 서명·설치·스토어 심사·실제 업로더의 원격 대상·동시 제출 충돌·전체 패키지 유효성은 확인하지 않습니다. 정책 관련 스킬과 다른 출시 운영 CLI도 독립적으로 사용할 수 있습니다.
 
@@ -42,7 +54,7 @@ The same original, unsigned, official-tool-generated fixture matches a reviewed 
 
 ## 다른 도구 사용 예제
 
-아래 예제는 각 도구별로 실행하세요. 실제 AAB의 짧은 첫 실행은 [위 퀵스타트](docs/QUICKSTART.md)를 사용하세요.
+아래 예제는 각 도구별로 실행하세요. 실제 AAB의 한 명령 첫 실행은 [위 퀵스타트](docs/QUICKSTART.md)를 사용하세요.
 
 Rust 1.101.0 및 잠금 파일 사용. 공개 의존성이 캐시되어 있지 않은 경우 신뢰할 수 있는 환경에서 cargo fetch --locked를 먼저 실행합니다.
 

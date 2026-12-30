@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "puzzle-01",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "requested"
+    },
+    {
+      "id": "focus-01",
+      "batch_id": "demo-mixed",
+      "package": "com.example.focus.demo",
+      "kind": "requested"
+    },
+    {
+      "id": "puzzle-02",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "accepted"
+    },
+    {
+      "id": "focus-02",
+      "batch_id": "demo-mixed",
+      "package": "com.example.focus.demo",
+      "kind": "accepted"
+    },
+    {
+      "id": "puzzle-02",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "accepted"
+    },
+    {
+      "id": "focus-03",
+      "batch_id": "demo-mixed",
+      "package": "com.example.focus.demo",
+      "kind": "completed"
+    },
+    {
+      "id": "puzzle-03",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "completed"
+    },
+    {
+      "id": "focus-04",
+      "batch_id": "demo-mixed",
+      "package": "com.example.focus.demo",
+      "kind": "target_ownership"
+    },
+    {
+      "id": "puzzle-04",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "target_ownership"
+    },
+    {
+      "id": "focus-05",
+      "batch_id": "demo-mixed",
+      "package": "com.example.focus.demo",
+      "kind": "test_groups"
+    },
+    {
+      "id": "puzzle-05",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "test_groups"
+    },
+    {
+      "id": "puzzle-06",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "linked_services"
+    },
+    {
+      "id": "puzzle-07",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "billing"
+    },
+    {
+      "id": "puzzle-08",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "ad_integrations"
+    },
+    {
+      "id": "puzzle-09",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "settlement_records"
+    },
+    {
+      "id": "puzzle-10",
+      "batch_id": "demo-mixed",
+      "package": "com.example.puzzle.demo",
+      "kind": "legacy_orders"
+    }
+  ]
+}

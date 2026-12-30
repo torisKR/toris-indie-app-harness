@@ -1,0 +1,6 @@
+Package ID,Buyer Country,Product Type,Group ID,First USD 1M Eligible,Transaction Type,Fee Description,Merchant Currency,Amount (Merchant Currency)
+com.example.study,KR,One-time product,001,Yes,Google fee,FUTURE_TAG,KRW,-30
+com.example.study,KR,One-time product,001,Yes,Commerce revision,FUTURE_TAG,KRW,-2.50
+com.example.study,KR,Future product,,No,Charge,,KRW,15
+com.example.study,KR,One-time product,,Yes,Google fee refund,,KRW,5
+com.example.study,KR,One-time product,001,Yes,Adjustment,,KRW,-1.234567

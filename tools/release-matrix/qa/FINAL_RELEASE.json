@@ -1,0 +1,22 @@
+{
+  "binary_sha256": "2e5d0d1025539f92c64cf0dbe3af8fb8fb70b48419fb6539bfa6dd668df1ddee",
+  "seed": 699143,
+  "seed_cases": 300,
+  "planned": 856,
+  "passed": 856,
+  "failed": 0,
+  "cli_calls": 864,
+  "passed_by_group": {
+    "archive": 50,
+    "bounds": 4,
+    "malformed": 152,
+    "mixed": 6,
+    "official-tool": 3,
+    "plan": 3,
+    "seed-invalid": 300,
+    "seed-valid": 300,
+    "valid": 38
+  },
+  "failures": [],
+  "elapsed_seconds": 6.4
+}

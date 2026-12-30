@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "product": {
+    "id": "example.daily_notes",
+    "kind": "app",
+    "name": "하루 메모",
+    "stack": "react-native",
+    "targets": [
+      "android",
+      "ios"
+    ],
+    "locales": [
+      "ko",
+      "en"
+    ]
+  },
+  "design_brief": {
+    "target_user": "가상의 오프라인 메모 이용자",
+    "problem": "인터넷 없이 빠른 메모 작성",
+    "primary_journey": [
+      "onboard",
+      "create",
+      "save",
+      "restore"
+    ],
+    "acceptance": [
+      "first-run flow",
+      "offline recovery",
+      "contrast and text scaling",
+      "no crash on invalid input"
+    ],
+    "non_goals": [
+      "production SDK calls",
+      "live payments",
+      "store upload"
+    ]
+  },
+  "assets": [
+    {
+      "id": "synthetic-placeholder",
+      "path": "assets/placeholder.png",
+      "provenance": {
+        "kind": "original_planned",
+        "rights_verified": false,
+        "license": null,
+        "source": null
+      },
+      "sha256": null,
+      "expected": {
+        "width": 64,
+        "height": 64,
+        "format": "PNG",
+        "frames": 1,
+        "transparent": true
+      },
+      "status": "not_created"
+    }
+  ],
+  "reward_qa": {
+    "mode": "not_applicable",
+    "live_ads": false,
+    "reward_unit": null,
+    "idempotency_key": null,
+    "cases": []
+  },
+  "verification": {
+    "overall": "incomplete",
+    "artifact_identity": {
+      "status": "not_run",
+      "sha256": null
+    },
+    "lint": {
+      "status": "not_run",
+      "evidence": null
+    },
+    "unit_tests": {
+      "status": "not_run",
+      "evidence": null
+    },
+    "native_build": {
+      "status": "not_run",
+      "evidence": null
+    },
+    "native_device": {
+      "status": "not_run",
+      "evidence": null
+    },
+    "store_submission": {
+      "status": "not_run",
+      "evidence": null
+    },
+    "reviewer": null
+  },
+  "gate": {
+    "pass": 0,
+    "fail": 1,
+    "incomplete": 2,
+    "unknown_rights": "incomplete",
+    "missing_evidence": "incomplete"
+  }
+}

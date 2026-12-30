@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "apps": [
+    {"id": "runner", "root": "apps/runner", "stack": "react-native", "platforms": ["ios", "android"]},
+    {"id": "alpha", "root": "apps/alpha", "stack": "expo", "platforms": ["web", "android"]},
+    {"id": "organizer", "root": "apps/organizer", "stack": "flutter", "platforms": ["windows", "ios"]},
+    {"id": "arcade", "root": "apps/arcade", "stack": "godot", "platforms": ["linux", "android"]}
+  ]
+}

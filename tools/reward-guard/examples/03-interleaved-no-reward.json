@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "evt-01",
+      "attempt_id": "z-reward",
+      "kind": "started",
+      "amount": 10
+    },
+    {
+      "event_id": "evt-02",
+      "attempt_id": "a-dismissed",
+      "kind": "started",
+      "amount": 3
+    },
+    {
+      "event_id": "evt-03",
+      "attempt_id": "b-show-failed",
+      "kind": "started",
+      "amount": 4
+    },
+    {
+      "event_id": "evt-04",
+      "attempt_id": "a-dismissed",
+      "kind": "dismissed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-05",
+      "attempt_id": "b-show-failed",
+      "kind": "failed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-06",
+      "attempt_id": "z-reward",
+      "kind": "earned",
+      "amount": 10
+    },
+    {
+      "event_id": "evt-07",
+      "attempt_id": "a-dismissed",
+      "kind": "finalized",
+      "amount": null
+    },
+    {
+      "event_id": "evt-08",
+      "attempt_id": "z-reward",
+      "kind": "granted",
+      "amount": 10
+    },
+    {
+      "event_id": "evt-09",
+      "attempt_id": "b-show-failed",
+      "kind": "finalized",
+      "amount": null
+    },
+    {
+      "event_id": "evt-10",
+      "attempt_id": "z-reward",
+      "kind": "dismissed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-11",
+      "attempt_id": "z-reward",
+      "kind": "finalized",
+      "amount": null
+    }
+  ]
+}

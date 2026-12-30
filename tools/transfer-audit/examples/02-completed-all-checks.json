@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "ready-01",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "requested"
+    },
+    {
+      "id": "ready-02",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "accepted"
+    },
+    {
+      "id": "ready-03",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "completed"
+    },
+    {
+      "id": "ready-04",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "target_ownership"
+    },
+    {
+      "id": "ready-05",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "test_groups"
+    },
+    {
+      "id": "ready-06",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "linked_services"
+    },
+    {
+      "id": "ready-07",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "billing"
+    },
+    {
+      "id": "ready-08",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "ad_integrations"
+    },
+    {
+      "id": "ready-09",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "settlement_records"
+    },
+    {
+      "id": "ready-10",
+      "batch_id": "demo-ready",
+      "package": "com.example.focus.demo",
+      "kind": "legacy_orders"
+    }
+  ]
+}

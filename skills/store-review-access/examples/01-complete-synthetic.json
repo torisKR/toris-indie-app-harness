@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "profile": "location-gated-anonymous-chat",
+  "record_kind": "synthetic",
+  "intended_artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "tested_artifact_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "checks": [
+    {
+      "id": "reviewer_access_without_location",
+      "status": "pass",
+      "evidence_id": "qa-01"
+    },
+    {
+      "id": "public_chat_report",
+      "status": "pass",
+      "evidence_id": "qa-02"
+    },
+    {
+      "id": "direct_message_report",
+      "status": "pass",
+      "evidence_id": "qa-03"
+    },
+    {
+      "id": "report_failure_retry",
+      "status": "pass",
+      "evidence_id": "qa-04"
+    },
+    {
+      "id": "moderation_receipt",
+      "status": "pass",
+      "evidence_id": "qa-05"
+    },
+    {
+      "id": "published_standards",
+      "status": "pass",
+      "evidence_id": "qa-06"
+    },
+    {
+      "id": "designated_contact",
+      "status": "pass",
+      "evidence_id": "qa-07"
+    },
+    {
+      "id": "declaration_checked",
+      "status": "pass",
+      "evidence_id": "qa-08"
+    },
+    {
+      "id": "csam_handling_process",
+      "status": "pass",
+      "evidence_id": "qa-09"
+    }
+  ]
+}

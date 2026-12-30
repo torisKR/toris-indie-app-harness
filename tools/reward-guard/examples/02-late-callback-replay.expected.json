@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "attempts": 1,
+    "pass": 1,
+    "fail": 0,
+    "incomplete": 0,
+    "unique_events": 6,
+    "replayed_events": 1
+  },
+  "attempts": [
+    {
+      "attempt_id": "demo-late",
+      "expected_units": 7,
+      "earned_callbacks": 2,
+      "grant_events": 1,
+      "dismissed": true,
+      "failed": false,
+      "finalized": true,
+      "status": "pass",
+      "violations": []
+    }
+  ],
+  "limits": {
+    "sdk_callbacks": "not_evaluated",
+    "receipt_authenticity": "not_evaluated",
+    "actual_player_balance": "not_evaluated",
+    "production_ad_revenue": "not_evaluated"
+  }
+}

@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.releasematrix"
+    android:versionCode="130"
+    android:versionCodeMajor="1"
+    android:versionName="1.4.0">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="36"/>
+    <application android:hasCode="false" android:label="Release Matrix QA"/>
+</manifest>

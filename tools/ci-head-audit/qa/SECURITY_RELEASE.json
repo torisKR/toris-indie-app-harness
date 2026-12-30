@@ -1,0 +1,82 @@
+{
+  "binary_sha256": "b39747603e7f09b6a20015e88a59b1a9641bb7a1222eb89abde3ae14d2b4d3af",
+  "total_assertions": 1288,
+  "passed": 1288,
+  "failed": 0,
+  "cli_calls": 1288,
+  "counts": {
+    "bounds_pass": 10,
+    "bounds_total": 10,
+    "cli_pass": 7,
+    "cli_total": 7,
+    "display_controls_pass": 266,
+    "display_controls_total": 266,
+    "duplicate_pass": 16,
+    "duplicate_total": 16,
+    "filesystem_pass": 6,
+    "filesystem_race_pass": 64,
+    "filesystem_race_total": 64,
+    "filesystem_total": 6,
+    "identity_pass": 18,
+    "identity_total": 18,
+    "malformed_pass": 236,
+    "malformed_total": 236,
+    "names_pass": 11,
+    "names_total": 11,
+    "seeded_invalid_pass": 320,
+    "seeded_invalid_total": 320,
+    "seeded_valid_pass": 320,
+    "seeded_valid_total": 320,
+    "status_pass": 14,
+    "status_total": 14
+  },
+  "elapsed_s": 28.963,
+  "slowest": [
+    [
+      0.292,
+      "['head_sha'] invalid '1234567890abcdef1234567890abcdef12345678\\n'"
+    ],
+    [
+      0.223,
+      "['required', 0, 'name'] invalid 'A\\x00B'"
+    ],
+    [
+      0.152,
+      "parent swap 19"
+    ],
+    [
+      0.146,
+      "parent swap 26"
+    ],
+    [
+      0.134,
+      "['observed', 0, 'app_id'] invalid {}"
+    ],
+    [
+      0.132,
+      "required format U+E0021"
+    ],
+    [
+      0.125,
+      "duplicate required identity"
+    ],
+    [
+      0.125,
+      "seeded 13"
+    ]
+  ],
+  "failures": [],
+  "informational": [
+    {
+      "observation": "Unix socket test unavailable",
+      "error": "[Errno 1] Operation not permitted"
+    },
+    {
+      "observation": "parent directory race regular/FIFO exit distribution",
+      "exits": {
+        "2": 44,
+        "0": 20
+      }
+    }
+  ]
+}

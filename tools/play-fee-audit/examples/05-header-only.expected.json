@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "row_count": 0,
+  "review_row_count": 0,
+  "blank_fee_description_rows": 0,
+  "groups": [],
+  "limitations": {
+    "fee_rate": "not_evaluated",
+    "eligibility": "not_evaluated",
+    "install_cohort": "not_evaluated",
+    "payout": "not_evaluated",
+    "tax": "not_evaluated",
+    "currency_conversion": "not_evaluated"
+  }
+}

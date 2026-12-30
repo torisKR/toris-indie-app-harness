@@ -1,0 +1,148 @@
+{
+  "binary_sha256": "2e5d0d1025539f92c64cf0dbe3af8fb8fb70b48419fb6539bfa6dd668df1ddee",
+  "seed": 179009799,
+  "cli_calls": 1218,
+  "passed": 1218,
+  "failed": 0,
+  "advisory": 0,
+  "counts": {
+    "bounds/pass": 6,
+    "display/pass": 532,
+    "identity/pass": 96,
+    "official/pass": 5,
+    "protobuf/pass": 41,
+    "seed_invalid/pass": 220,
+    "seed_valid/pass": 220,
+    "valid/pass": 24,
+    "zip/pass": 74
+  },
+  "elapsed_seconds": 8.011,
+  "failures": [],
+  "advisories": [],
+  "slowest": [
+    {
+      "name": "seed-valid-147",
+      "category": "seed_valid",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "findings": [],
+      "observed": {
+        "app_id": "com.example.f51658",
+        "version": "16.418.317",
+        "build": "324395118"
+      },
+      "elapsed_seconds": 0.1492,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "deflated marker exactly 4 MiB compressed input",
+      "category": "valid",
+      "expected": 0,
+      "actual": 0,
+      "status": "pass",
+      "findings": [],
+      "observed": {
+        "app_id": "com.example.forest",
+        "version": "1.4.0",
+        "build": "130"
+      },
+      "elapsed_seconds": 0.1455,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "seed-invalid-172",
+      "category": "seed_invalid",
+      "expected": 2,
+      "actual": 2,
+      "status": "pass",
+      "findings": [
+        "METADATA_INVALID"
+      ],
+      "observed": null,
+      "elapsed_seconds": 0.1044,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "versionName U+E0053 raw",
+      "category": "display",
+      "expected": 2,
+      "actual": 2,
+      "status": "pass",
+      "findings": [
+        "METADATA_UNSUPPORTED"
+      ],
+      "observed": null,
+      "elapsed_seconds": 0.082,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "seed-invalid-134",
+      "category": "seed_invalid",
+      "expected": 2,
+      "actual": 2,
+      "status": "pass",
+      "findings": [
+        "METADATA_INVALID"
+      ],
+      "observed": null,
+      "elapsed_seconds": 0.0665,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "seed-valid-136",
+      "category": "seed_valid",
+      "expected": 1,
+      "actual": 1,
+      "status": "pass",
+      "findings": [
+        "BUILD_MISMATCH"
+      ],
+      "observed": {
+        "app_id": "com.example.f46846",
+        "version": "1.782.23",
+        "build": "1848736610"
+      },
+      "elapsed_seconds": 0.0663,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "versionName U+E005E compiled",
+      "category": "display",
+      "expected": 2,
+      "actual": 2,
+      "status": "pass",
+      "findings": [
+        "METADATA_UNSUPPORTED"
+      ],
+      "observed": null,
+      "elapsed_seconds": 0.0545,
+      "error": "",
+      "notes": ""
+    },
+    {
+      "name": "seed-valid-029",
+      "category": "seed_valid",
+      "expected": 1,
+      "actual": 1,
+      "status": "pass",
+      "findings": [
+        "VERSION_MISMATCH"
+      ],
+      "observed": {
+        "app_id": "com.example.f52619",
+        "version": "10.42.963",
+        "build": "1462584128"
+      },
+      "elapsed_seconds": 0.049,
+      "error": "",
+      "notes": ""
+    }
+  ]
+}

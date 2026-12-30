@@ -1,0 +1,49 @@
+{
+  "01_견적서_합성예시.xlsx": {
+    "sha256": "7c73f82770f8bbc11399b0d036eb5802afb20a76808691cfcee9a6cebf8b45ec",
+    "bytes": 5216,
+    "zip_crc": "pass",
+    "formulas": 12,
+    "independent_expected_checks": 12
+  },
+  "02_월별손익_정산대사_합성예시.xlsx": {
+    "sha256": "fecd0337c85709febf4e137a7d723f6beabdb0070ddc0bcf7039e8088b9aa46a",
+    "bytes": 5777,
+    "zip_crc": "pass",
+    "formulas": 42,
+    "independent_expected_checks": 21
+  },
+  "03_모바일게임_제작제안서_합성예시.docx": {
+    "sha256": "a67b43312585a174ae02c7326c01865a9e37af90767e9e22904d107ff0e24fa3",
+    "bytes": 36310,
+    "zip_crc": "pass",
+    "native_tables": 2
+  },
+  "04_사업계획_3슬라이드_합성예시.pptx": {
+    "sha256": "a75bb1f5c64c19affc4a968e7f380098dbcef3cbfa9e3d06bc9742b203fad773",
+    "bytes": 30577,
+    "zip_crc": "pass",
+    "slides": 3,
+    "speaker_notes": true
+  },
+  "05_사업운영_요약_합성예시.pdf": {
+    "sha256": "d6f6c051437fdd8dc8ffbc9ef468e9cffdb78ce5241d2fcd84a3a2d7f4e51af2",
+    "bytes": 4345,
+    "pages": 1
+  },
+  "06_production-contract_game.example.json": {
+    "sha256": "d39560073a7abfca1a9a03ac2c9a2f0bb8099c9c74c2119bc902e40fb93bdf7b",
+    "bytes": 4632,
+    "synthetic_reward_cases": {
+      "pass": 6,
+      "fail": 3,
+      "incomplete": 1
+    },
+    "contract_expectations": "pass"
+  },
+  "07_production-contract_app.example.json": {
+    "sha256": "8ad8b7fed45ad528f132cb02fb819939042054fac88179e957e8f8e6957d22c3",
+    "bytes": 2047,
+    "contract_expectations": "pass"
+  }
+}

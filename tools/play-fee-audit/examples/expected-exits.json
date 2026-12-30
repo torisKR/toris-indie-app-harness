@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fixtures": [
+    {
+      "file": "01-reordered-extra.csv",
+      "expected_exit": 0,
+      "expected_json": "01-reordered-extra.expected.json"
+    },
+    {
+      "file": "02-known-fee-labels.csv",
+      "expected_exit": 0,
+      "expected_json": "02-known-fee-labels.expected.json"
+    },
+    {
+      "file": "03-review-unknown.csv",
+      "expected_exit": 1,
+      "expected_json": "03-review-unknown.expected.json"
+    },
+    {
+      "file": "04-malformed.csv",
+      "expected_exit": 2,
+      "expected_json": null,
+      "expected_stdout": "empty"
+    },
+    {
+      "file": "05-header-only.csv",
+      "expected_exit": 0,
+      "expected_json": "05-header-only.expected.json"
+    }
+  ]
+}

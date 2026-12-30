@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "request",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "requested"
+    },
+    {
+      "id": "accept",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "accepted"
+    },
+    {
+      "id": "complete",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "completed"
+    },
+    {
+      "id": "check-1",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "target_ownership"
+    },
+    {
+      "id": "check-2",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "test_groups"
+    },
+    {
+      "id": "check-3",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "linked_services"
+    },
+    {
+      "id": "check-4",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "billing"
+    },
+    {
+      "id": "check-5",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "ad_integrations"
+    },
+    {
+      "id": "check-6",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "settlement_records"
+    },
+    {
+      "id": "check-7",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "legacy_orders"
+    }
+  ]
+}

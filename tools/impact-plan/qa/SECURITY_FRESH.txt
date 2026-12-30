@@ -1,0 +1,14 @@
+STRESS max-declarations-and-records: 0.146s, config=704047 B, diff=780000 B
+STRESS max-rename-unknown-paths: 0.108s, config=704047 B, diff=878890 B
+STRESS max-overlapping-watch-union-nearly-all-apps: 0.293s, config=292859 B, diff=827780 B
+STRESS deep-common-prefix-many-distinct-watches: 0.374s, config=466547 B, diff=3583780 B
+
+AUDIT SUMMARY
+filesystem: 13/13
+fixed_invalid: 196/196
+fixed_valid: 47/47
+limits: 27/27
+seed_invalid: 160/160
+seed_valid: 360/360
+stress: 4/4
+TOTAL: 807/807; subprocess calls=836

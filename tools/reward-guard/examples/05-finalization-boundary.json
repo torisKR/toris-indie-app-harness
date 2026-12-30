@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "evt-01",
+      "attempt_id": "demo-closed",
+      "kind": "started",
+      "amount": 2
+    },
+    {
+      "event_id": "evt-02",
+      "attempt_id": "demo-pending",
+      "kind": "started",
+      "amount": 8
+    },
+    {
+      "event_id": "evt-03",
+      "attempt_id": "demo-closed",
+      "kind": "dismissed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-04",
+      "attempt_id": "demo-pending",
+      "kind": "earned",
+      "amount": 8
+    },
+    {
+      "event_id": "evt-05",
+      "attempt_id": "demo-pending",
+      "kind": "granted",
+      "amount": 8
+    },
+    {
+      "event_id": "evt-06",
+      "attempt_id": "demo-closed",
+      "kind": "finalized",
+      "amount": null
+    },
+    {
+      "event_id": "evt-07",
+      "attempt_id": "demo-pending",
+      "kind": "dismissed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-08",
+      "attempt_id": "demo-closed",
+      "kind": "earned",
+      "amount": 2
+    }
+  ]
+}

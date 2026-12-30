@@ -1,0 +1,3 @@
+Package ID,Buyer Country,Product Type,Group ID,First USD 1M Eligible,Transaction Type,Fee Description,Merchant Currency,Amount (Merchant Currency)
+com.example.study,KR,One-time product,001,Yes,Charge,,KRW,100
+com.example.study,KR,One-time product,001,Yes,Google fee,NEW_INSTALL,KRW,1e2

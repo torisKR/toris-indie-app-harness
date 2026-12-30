@@ -46,6 +46,22 @@ jobs:
         working-directory: "tools/${{ matrix.crate }}"
         run: cargo +1.101.0 build --offline --release --locked
 
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 pinned
+        if: matrix.crate == 'release-matrix'
+        with:
+          python-version: '3.12'
+      - name: Quick demo unit tests and actual release binary smoke test
+        if: matrix.crate == 'release-matrix'
+        working-directory: tools/release-matrix
+        shell: bash
+        run: |
+          python -B -c 'import sys, unittest; suite=unittest.defaultTestLoader.discover("tests", pattern="test_quick_demo.py"); count=suite.countTestCases(); print(f"Quick demo cases: {count}"); sys.exit(1 if count < 1 else (0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1))'
+          suffix=''
+          if [[ "$RUNNER_OS" == Windows ]]; then suffix='.exe'; fi
+          python -B scripts/quick_demo.py --binary "./target/release/release-matrix${suffix}"
+          cd ../..
+          CARGO_NET_OFFLINE=true python -B tools/release-matrix/scripts/quick_demo.py
+
       - name: Independent packaged AAB identity acceptance and malformed input probes
         if: runner.os == 'Linux' && matrix.crate == 'release-matrix'
         working-directory: tools/release-matrix

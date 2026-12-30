@@ -18,9 +18,10 @@ use std::{
 
 const MAX_INPUT_BYTES: u64 = 1024 * 1024;
 const MAX_EVENTS: usize = 10_000;
+const MAX_EXPECTED_ATTEMPTS: usize = 10_000;
 const MAX_IDENTIFIER_BYTES: usize = 64;
 const MAX_UNITS: u32 = 1_000_000_000;
-const USAGE: &str = "usage: reward-guard check FILE [--json]";
+const USAGE: &str = "usage: reward-guard check FILE [--json] [--expect-reward ATTEMPT_ID]...";
 type GuardResult<T> = Result<T, &'static str>;
 
 // Deriving Deserialize on a struct alone also accepts positional arrays.
@@ -122,6 +123,7 @@ struct Attempt {
     dismissed: bool,
     failed: bool,
     finalized: bool,
+    expected_reward: bool,
     violations: BTreeSet<&'static str>,
 }
 
@@ -231,6 +233,8 @@ struct AttemptReport<'a> {
     finalized: bool,
     status: Status,
     violations: BTreeSet<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    expected_reward: Option<bool>,
 }
 
 impl<'a> AttemptReport<'a> {
@@ -246,6 +250,7 @@ impl<'a> AttemptReport<'a> {
             finalized: attempt.finalized,
             status,
             violations: attempt.violations,
+            expected_reward: attempt.expected_reward.then_some(true),
         }
     }
 }
@@ -276,7 +281,7 @@ struct Report<'a> {
     limits: Limits,
 }
 
-fn audit(input: &Trace) -> GuardResult<Report<'_>> {
+fn audit<'a>(input: &'a Trace, expected_rewards: &'a BTreeSet<String>) -> GuardResult<Report<'a>> {
     if input.schema_version != 1 {
         return Err("unsupported schema version");
     }
@@ -308,6 +313,31 @@ fn audit(input: &Trace) -> GuardResult<Report<'_>> {
             .apply(event);
     }
 
+    // Expectations come from the caller, not from observed callbacks.
+    // An unobserved expected attempt is distinct from an observed attempt
+    // whose observation window has not closed.
+    for id in expected_rewards {
+        match attempts.entry(id.as_str()) {
+            Entry::Occupied(mut entry) => {
+                let attempt = entry.get_mut();
+                attempt.expected_reward = true;
+                if attempt.finalized && attempt.earned_callbacks == 0 {
+                    attempt
+                        .violations
+                        .insert("missing_expected_reward_callback");
+                }
+            }
+            Entry::Vacant(entry) => {
+                let mut attempt = Attempt {
+                    expected_reward: true,
+                    ..Attempt::default()
+                };
+                attempt.violations.insert("missing_expected_attempt");
+                entry.insert(attempt);
+            }
+        }
+    }
+
     summary.attempts = attempts.len();
     let reports = attempts
         .into_iter()
@@ -334,7 +364,13 @@ fn audit(input: &Trace) -> GuardResult<Report<'_>> {
     })
 }
 
-fn parse_args(args: impl IntoIterator<Item = OsString>) -> GuardResult<(PathBuf, bool)> {
+struct Args {
+    path: PathBuf,
+    json_mode: bool,
+    expected_rewards: BTreeSet<String>,
+}
+
+fn parse_args(args: impl IntoIterator<Item = OsString>) -> GuardResult<Args> {
     let mut args = args.into_iter();
     if args.next().as_deref() != Some(OsStr::new("check")) {
         return Err(USAGE);
@@ -343,15 +379,34 @@ fn parse_args(args: impl IntoIterator<Item = OsString>) -> GuardResult<(PathBuf,
     if file.is_empty() || file.as_encoded_bytes().starts_with(b"-") {
         return Err(USAGE);
     }
-    let json_mode = match args.next().as_deref() {
-        None => false,
-        Some(flag) if flag == OsStr::new("--json") => true,
-        _ => return Err(USAGE),
-    };
-    if args.next().is_some() {
-        return Err(USAGE);
+    let mut json_mode = false;
+    let mut expected_rewards = BTreeSet::new();
+    while let Some(flag) = args.next() {
+        match flag.to_str() {
+            Some("--json") if !json_mode => json_mode = true,
+            Some("--expect-reward") => {
+                let id = args
+                    .next()
+                    .and_then(|value| value.into_string().ok())
+                    .ok_or(USAGE)?;
+                // These exact tokens are reserved as options, even though
+                // they otherwise satisfy the trace's identifier grammar.
+                if matches!(id.as_str(), "--json" | "--expect-reward")
+                    || !valid_identifier(&id)
+                    || expected_rewards.len() >= MAX_EXPECTED_ATTEMPTS
+                    || !expected_rewards.insert(id)
+                {
+                    return Err(USAGE);
+                }
+            }
+            _ => return Err(USAGE),
+        }
     }
-    Ok((PathBuf::from(file), json_mode))
+    Ok(Args {
+        path: PathBuf::from(file),
+        json_mode,
+        expected_rewards,
+    })
 }
 
 fn regular_file(meta: &Metadata) -> bool {
@@ -405,7 +460,7 @@ fn write_human(mut out: impl Write, report: &Report<'_>) -> io::Result<()> {
         let violations = a.violations.iter().copied().collect::<Vec<_>>().join(", ");
         writeln!(
             out,
-            "{}: {} (earned callbacks={}, grant events={}, violations={})",
+            "{}: {} (earned callbacks={}, grant events={}, violations={}{})",
             a.attempt_id,
             a.status.label(),
             a.earned_callbacks,
@@ -414,6 +469,11 @@ fn write_human(mut out: impl Write, report: &Report<'_>) -> io::Result<()> {
                 "none"
             } else {
                 &violations
+            },
+            if a.expected_reward.is_some() {
+                ", expected reward=true"
+            } else {
+                ""
             }
         )?;
     }
@@ -424,16 +484,16 @@ fn write_human(mut out: impl Write, report: &Report<'_>) -> io::Result<()> {
 }
 
 fn run() -> GuardResult<u8> {
-    let (path, json_mode) = parse_args(env::args_os().skip(1))?;
-    let data = read_input(&path)?;
+    let args = parse_args(env::args_os().skip(1))?;
+    let data = read_input(&args.path)?;
     let text = std::str::from_utf8(&data).map_err(|_| "invalid UTF-8")?;
     let Object(trace) =
         serde_json::from_str::<Object<Trace>>(text).map_err(|_| "invalid trace JSON schema")?;
-    let report = audit(&trace)?;
+    let report = audit(&trace, &args.expected_rewards)?;
 
     // Complete all schema and event-ID validation before emitting any output.
     let mut out = io::stdout().lock();
-    if json_mode {
+    if args.json_mode {
         let mut bytes = serde_json::to_vec(&report).map_err(|_| "cannot serialize report")?;
         bytes.push(b'\n');
         out.write_all(&bytes).map_err(|_| "cannot write report")?;
@@ -454,5 +514,25 @@ fn main() -> ExitCode {
             eprintln!("reward-guard: {reason}");
             ExitCode::from(2)
         }
+    }
+}
+
+#[cfg(test)]
+mod arg_tests {
+    use super::*;
+
+    #[test]
+    fn expected_id_count_is_bounded() {
+        // Exercise parser without hitting platform-specific process argument limits.
+        let args = |count: usize| {
+            let mut args = vec![OsString::from("check"), OsString::from("fixture.json")];
+            for i in 0..count {
+                args.push(OsString::from("--expect-reward"));
+                args.push(OsString::from(format!("a{i}")));
+            }
+            args
+        };
+        assert!(parse_args(args(10_000)).is_ok());
+        assert!(parse_args(args(10_001)).is_err());
     }
 }

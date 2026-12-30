@@ -200,6 +200,79 @@ fn synthetic_compiled_manifest_matches_actual_identity_and_hash() {
     );
     assert_eq!(stdout, c.run().2);
 }
+fn pin_digest(c: &Case, digest: &str) {
+    let path = c.d.path().join("plan.toml");
+    let mut plan = fs::read_to_string(&path).unwrap();
+    plan.push_str(&format!("expected_sha256={digest}\n"));
+    fs::write(path, plan).unwrap();
+}
+#[test]
+fn independently_pinned_aab_digest_matches_and_detects_same_identity_different_bytes() {
+    let c = Case::new();
+    let original_manifest = manifest(&valid_attrs());
+    c.package(&original_manifest);
+    // Record the intended original candidate before replacing it with a distinct archive.
+    let expected = format!("{:x}", Sha256::digest(fs::read(c.path()).unwrap()));
+    pin_digest(&c, &format!("'{expected}'"));
+    let (code, report, _) = c.run();
+    assert_eq!(code, 0, "{report}");
+    assert_eq!(report["slots"][0]["expected_sha256"], expected);
+    assert_eq!(report["slots"][0]["artifact_sha256"], expected);
+    c.zip(&[
+        ("BundleConfig.pb", b"\x0a\x00"),
+        (MANIFEST, &original_manifest),
+        ("assets/changed.txt", b"different content"),
+    ]);
+    let (code, report, _) = c.run();
+    assert_eq!(code, 1, "{report}");
+    let slot = &report["slots"][0];
+    assert_eq!(slot["expected"], slot["observed"]);
+    assert_eq!(slot["expected_sha256"], expected);
+    assert_ne!(slot["artifact_sha256"], expected);
+    assert_eq!(slot["status"], "mismatch");
+    assert_eq!(report["findings"].as_array().unwrap().len(), 1);
+    assert_eq!(report["findings"][0]["code"], "ARTIFACT_SHA256_MISMATCH");
+}
+#[test]
+fn malformed_expected_digest_fails_closed_without_echo() {
+    for invalid in [
+        format!("'{}'", "A".repeat(64)),
+        format!("'{}'", "a".repeat(63)),
+        format!("'{}'", "a".repeat(65)),
+        format!("'{}'", "g".repeat(64)),
+        "123".into(),
+        "''".into(),
+        "['abc']".into(),
+    ] {
+        let c = Case::new();
+        c.package(&manifest(&valid_attrs()));
+        pin_digest(&c, &invalid);
+        let (code, report, stdout) = c.run();
+        assert_eq!(code, 2, "{report}");
+        assert_eq!(report["findings"][0]["code"], "PLAN_INVALID");
+        assert!(report["slots"].as_array().unwrap().is_empty());
+        assert!(!String::from_utf8_lossy(&stdout).contains(&invalid));
+    }
+}
+#[test]
+fn pin_does_not_make_unsupported_aab_a_verified_hash_or_mismatch() {
+    let c = Case::new();
+    c.package(b"<manifest package='com.example.forest' />");
+    let expected = "0".repeat(64);
+    pin_digest(&c, &format!("'{expected}'"));
+    let (code, report, _) = c.run();
+    assert_eq!(code, 2, "{report}");
+    assert_eq!(report["slots"][0]["expected_sha256"], expected);
+    assert!(report["slots"][0]["artifact_sha256"].is_null());
+    assert!(report["slots"][0]["observed"].is_null());
+    assert!(
+        !report["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|f| f["code"] == "ARTIFACT_SHA256_MISMATCH")
+    );
+}
 #[test]
 fn changed_actual_values_mismatch_not_incomplete() {
     let c = Case::new();

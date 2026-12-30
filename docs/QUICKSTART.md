@@ -4,23 +4,24 @@
 
 같은 패키지를 검토할 때 제출할 앱 ID를 잘못 선택하면 어떻게 될까요? 로컬에서 실제 AAB의 앱 ID, 표시 버전, 빌드 번호를 계획과 비교해 보세요. 하나의 대상은 통과하고, 다른 대상은 차단됩니다.
 
-What happens if the same Android bundle is checked against the wrong intended app? This walkthrough compares the packaged identity and exact bytes to a reviewed plan. The matching plan passes; the wrong-app plan blocks. No developer account, token, signing, app install or upload.
+What happens if the same Android bundle is checked against the wrong intended app? This walkthrough compares packaged identity to a reviewed plan and independently pins the synthetic fixture bytes. For your own artifact, an optional trusted expected digest can also be declared in the plan. The matching plan passes; the wrong-app plan blocks. No developer account, token, signing, app install or upload.
 
-- **Prerequisites / 준비물:** Git checkout, Python 3.10+, and Rust/Cargo via [rustup](https://rustup.rs/) with toolchain 1.101.0 (Linux installation verified). First-time toolchain installation and dependency compilation are separate from the demo; no fixed setup time is promised.
+- **Prerequisites / 준비물:** Git checkout, Python 3.10+, and [rustup](https://rustup.rs/) on PATH with Rust/Cargo toolchain 1.101.0 for the default demo. A trusted `--binary` mode requires Python, not Rust. First-time toolchain installation and dependency compilation are separate from the demo; no fixed setup time is promised.
 - **Fixture / 예제:** [original.aab](../tools/release-matrix/examples/official-aab-fixtures/base/original.aab) was generated from an original minimal [manifest](../tools/release-matrix/examples/official-aab-fixtures/base/AndroidManifest.xml) using official AAPT2 and bundletool. It is unsigned and metadata-only, not an installable app. [Reproduction evidence / 재현 기록](../tools/release-matrix/docs/AAB-EVIDENCE.md).
 
 ## Run
 
 ### One-command demo / 한 명령 체험
 
-If you have not checked out the project yet, run these commands once. From the resulting repository root, check that Python 3.10+ and Rust 1.101.0 are installed. If the toolchain is missing, run the explicit `rustup` installation command below once; the demo does not install your toolchain for you. If native compilation fails due to a missing linker, see [Rust’s platform setup instructions](https://doc.rust-lang.org/book/ch01-01-installation.html) (e.g. GCC/Clang on Linux, Xcode Command Line Tools on macOS, or Visual Studio C++ tools on Windows).
+Install rustup from the prerequisite link first; restart the terminal if needed. Check `python3 --version` or `py -3 --version` on Windows. If you have not checked out the project yet, run these commands once. From the resulting repository root, check that Python 3.10+ and Rust 1.101.0 are installed. If the toolchain is missing, run the explicit `rustup` installation command below once; the demo does not install your toolchain for you. If native compilation fails due to a missing linker, see [Rust’s platform setup instructions](https://doc.rust-lang.org/book/ch01-01-installation.html) (e.g. GCC/Clang on Linux, Xcode Command Line Tools on macOS, or Visual Studio C++ tools on Windows).
 
-저장소를 내려받지 않았다면 먼저 아래의 Git 명령을 실행하세요. Python 3.10+ 및 Rust 1.101.0이 필요합니다. Rust 툴체인이 없다면 별도로 한 번 설치하세요. 데모가 자동으로 툴체인을 설치하지 않습니다. 컴파일러·링커가 없다는 오류가 나면 위 공식 플랫폼별 설치 안내를 확인하세요.
+rustup을 먼저 설치하고 필요하면 터미널을 다시 열어 Python 버전을 확인하세요. 저장소를 내려받지 않았다면 아래의 Git 명령을 실행하세요. Python 3.10+ 및 Rust 1.101.0이 필요합니다. Rust 툴체인이 없다면 별도로 한 번 설치하세요. 데모가 자동으로 툴체인을 설치하지 않습니다. 컴파일러·링커가 없다는 오류가 나면 위 공식 플랫폼별 설치 안내를 확인하세요.
 
 ```sh
 git clone https://github.com/torisKR/toris-indie-app-harness.git
 cd toris-indie-app-harness
 rustup toolchain install 1.101.0 --profile minimal
+rustup run 1.101.0 rustc --version
 ```
 
 From the repository root on Linux/macOS:
@@ -135,9 +136,9 @@ Mismatch (identity preflight only; no store submission).
 exit=1
 ```
 
-Both checks inspect exactly the same fixture, SHA-256 `06d32846a06d5ec3f3d46a052540af7f147daffe32c1ede2f65f8886c77f5797`. Repeat with `--format json` to see expected and observed identities, verified artifact hash and findings. A mismatched target does not change what was observed inside the file.
+Both checks inspect exactly the same fixture, SHA-256 `06d32846a06d5ec3f3d46a052540af7f147daffe32c1ede2f65f8886c77f5797`. Repeat with `--format json` to see expected and observed identities, verified artifact hash and findings. A mismatched target does not change what was observed inside the file. These demo plans omit `expected_sha256`; the runner checks its known fixture digest separately.
 
-두 검사 모두 같은 파일의 SHA-256을 기록합니다. `--format json`으로 실행하면 기대값·관측값·파일 해시·진단을 확인할 수 있습니다. 대상 앱 ID를 바꿔도 AAB 내부에서 읽은 실제 앱 ID는 변하지 않습니다.
+두 검사 모두 같은 파일의 SHA-256을 기록합니다. `--format json`으로 실행하면 기대값·관측값·파일 해시·진단을 확인할 수 있습니다. 대상 앱 ID를 바꿔도 AAB 내부에서 읽은 실제 앱 ID는 변하지 않습니다. 데모 계획은 `expected_sha256`을 생략하고 자동 데모에서 예제 해시를 별도로 검사합니다.
 
 **PowerShell alternative / PowerShell 대안:** In a new temporary directory, save the TOML block above as UTF-8 without BOM `match.toml`. Make another file `wrong-app.toml` replacing both occurrences of `com.example.releasematrix` with `com.example.wrongapp`. From `tools/release-matrix`, execute `cargo +1.101.0 run --offline --locked --release -- verify --plan PATH_TO_PLAN --dist examples/official-aab-fixtures/base --format text` with each actual file path; read `$LASTEXITCODE` after each. Native Windows/macOS execution is separate from the observed Linux run.
 
@@ -145,8 +146,8 @@ Both checks inspect exactly the same fixture, SHA-256 `06d32846a06d5ec3f3d46a052
 
 | Exit | Meaning / 의미 | Action / 대응 |
 | --- | --- | --- |
-| **0** | All supported identity checks match / 일치 | Preserve the artifact and recheck its hash before handoff / 다음 전달 전 해시 재확인 |
-| **1** | Known mismatch / 불일치 | Select the correct candidate, then check again / 올바른 산출물로 다시 검사 |
+| **0** | Supported identity checks and any declared digest match / 일치 | Preserve the artifact and recheck its hash before handoff / 다음 전달 전 해시 재확인 |
+| **1** | Known mismatch, including a declared digest / 불일치 | Select the correct candidate, then check again / 올바른 산출물로 다시 검사 |
 | **2** | Invalid, unsupported, unsafe or incomplete evidence / 판별 불가 | Block handoff; investigate with appropriate tooling / 전달 보류 및 공식 도구 조사 |
 
 ## CI
@@ -165,21 +166,97 @@ cargo +1.101.0 run --offline --locked --release -- verify \
   --dist examples/official-aab-fixtures/base --format json
 ```
 
-For a real build, record the expected candidate digest in its trusted build step and transfer the same artifact, not simply a similar filename. Recheck the digest and the effective destination again immediately before any separately authorized upload. Do not derive an expected identity from the candidate you're trying to check. Keep internal identifiers and real artifact reports out of public logs.
+For a real build, record the expected candidate digest in its trusted final build step, after intended signing if applicable and before transfer. Pin it in `expected_sha256` and transfer the same artifact, not simply a similar filename. Recheck the digest and the effective destination again immediately before any separately authorized upload. Do not derive expected identity or an expected digest from the untrusted candidate you're trying to check. Keep internal identifiers and real artifact reports out of public logs.
 
-실제 빌드에서는 신뢰하는 생성 단계에서 해시를 기록하고 같은 파일을 전달하세요. 별도의 승인된 업로드 직전에 해시와 실제 대상도 확인해야 합니다. 검사하려는 AAB를 읽어 기대값을 자동 생성하면 잘못된 대상까지 통과할 수 있습니다. 내부 식별자·실제 배포 리포트를 공개 로그에 남기지 마세요.
+실제 빌드에서는 필요한 서명을 끝낸 최종 산출물의 해시를 신뢰하는 빌드 단계에서 기록해 `expected_sha256`에 고정하고 같은 파일을 전달하세요. 별도의 승인된 업로드 직전에 해시와 실제 대상도 확인해야 합니다. 검사하려는 AAB를 읽어 기대 식별 정보나 기대 해시를 자동 생성하면 잘못된 후보까지 통과할 수 있습니다. 내부 식별자·실제 배포 리포트를 공개 로그에 남기지 마세요.
 
 ## Your artifact
 
-Place a copy of your final candidate in a dedicated, trusted output directory; point `--dist` there and set `artifact` to its relative filename in an independently reviewed plan. Set `app_id`, versionName (`version`), versionCode string (`build`), and local declared Android `destination` to the approved intended values. Use `release-matrix verify --plan PATH_TO_REVIEWED_PLAN --dist PATH_TO_DIST --format json` with an installed CLI, or the equivalent Cargo command from the manual walkthrough. Replace both placeholders, keep the plan local, and treat nonzero exit as a blocked handoff. Never point the synthetic demo at private artifacts. For iOS or multiple slots see the [release matrix guide](../tools/release-matrix/README.md); for technical constraints see the [AAB identity guide](../tools/release-matrix/docs/AAB-IDENTITY.md).
+### 1. Record intent and final bytes / 의도와 최종 바이트 기록
 
-실제 출시 후보에 적용하려면 분리된 신뢰할 수 있는 출력 폴더에 최종 산출물을 두고, 계획의 `artifact`에 그 폴더 기준 상대경로를 기록합니다. 앱 ID, 표시 버전, 빌드 번호, 로컬 선언 대상은 배포하려는 승인된 값으로 독립적으로 검토하세요. 설치한 CLI에서 `release-matrix verify --plan PATH_TO_REVIEWED_PLAN --dist PATH_TO_DIST --format json`의 두 경로를 실제 경로로 바꿔 실행하거나 위 Cargo 명령을 사용하세요. 계획은 로컬에 보관하고 0이 아닌 종료값이면 전달을 중단하세요. 합성 데모에는 실제 산출물을 넣지 마세요. iOS·다중 앱 예제와 기술적 범위는 위 링크를 참고하세요.
+Independently approve the app ID, display version, build number and destination. Record the SHA-256 of the **final** candidate in its trusted build step, after signing if applicable and before transfer. For example:
+
+```sh
+# Linux
+sha256sum "/trusted/build-output/final.aab"
+# macOS
+shasum -a 256 "/trusted/build-output/final.aab"
+```
+
+```powershell
+(Get-FileHash -LiteralPath "C:\trusted\build-output\final.aab" -Algorithm SHA256).Hash.ToLowerInvariant()
+```
+
+Replace the path with your actual trusted output. Never generate the expected digest from an untrusted candidate merely to make it pass.
+
+신뢰하는 빌드 단계에서 앱 ID·표시 버전·빌드 번호·대상을 독립적으로 검토하고, 필요한 서명까지 마친 최종 산출물의 SHA-256을 전달 전에 기록하세요. 경로는 실제 신뢰하는 빌드 출력 경로로 바꾸고, 전달받은 후보에서 기대 해시를 새로 계산해 통과시키면 안 됩니다.
+
+### 2. Prepare the private plan / 비공개 검증 준비
+
+Keep the original. Copy the final candidate byte-for-byte into a new trusted directory outside the public repository (no re-signing or re-zipping). Use a portable ASCII relative filename with lowercase `.aab`; no links, nonportable components or other mobile artifacts inside `dist`. Save your plan as UTF-8 without BOM outside `dist`.
+
+원본을 수정하거나 재서명·재압축하지 말고 공개 저장소 밖의 새 폴더에 복사하세요. `dist`에는 검증 대상 하나만 넣고, 휴대 가능한 ASCII 상대 파일명과 소문자 `.aab` 확장자를 사용합니다. 링크·다른 모바일 파일·비호환 경로는 넣지 마세요.
+
+```text
+private-release-check/
+  release-plan.toml
+  dist/
+    candidate.aab
+```
+
+Save this as `private-release-check/release-plan.toml`. Replace **all** illustrative values with your independently reviewed intent and trusted digest; Android `destination` must equal `app_id`. 아래 예시 값을 독립적으로 검토한 실제 값으로 모두 바꾸세요.
+
+```toml
+schema_version = 1
+
+[[slot]]
+id = "android-production"
+platform = "android"
+artifact = "candidate.aab"
+app_id = "com.example.forest"
+version = "1.4.0"
+build = "130"
+destination = "com.example.forest"
+expected_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+```
+
+The digest is optional and must be exactly 64 lowercase ASCII hexadecimal characters, without prefix or spaces. Without it, identity-only checks still apply and the hash is an observation, not a pin. Build/install the updated checkout; older binaries reject this new field. 해시는 선택 사항이며 접두사·공백 없는 ASCII 소문자 16진수 64자입니다. 생략 시 해시는 관측값입니다. 이전 실행 파일은 새 필드를 지원하지 않습니다.
+
+### 3. Verify and preserve / 확인 후 보존
+
+From the parent directory, after installing the updated CLI:
+
+```sh
+release-matrix verify --plan "./private-release-check/release-plan.toml" --dist "./private-release-check/dist" --format json
+printf 'exit=%s\n' "$?"
+```
+
+PowerShell:
+
+```powershell
+release-matrix verify --plan ".\private-release-check\release-plan.toml" --dist ".\private-release-check\dist" --format json
+$LASTEXITCODE
+```
+
+| Exit | Result / 결과 |
+| --- | --- |
+| **0** | Supported identity and declared pin match / 지원 식별 정보·선언 해시 일치 |
+| **1** | Known mismatch, including `ARTIFACT_SHA256_MISMATCH` / 확인된 불일치 |
+| **2** | Invalid or inconclusive inspection; not necessarily corruption / 유효하지 않거나 판별 불가, 손상으로 단정하지 않음 |
+
+A different stable candidate with identical app metadata but a different hash fails when pinned. Incomplete metadata inspection retains any declared `expected_sha256` but has null `observed` and `artifact_sha256`; the pin cannot override exit 2. Keep reports private: they include identity fields, relative filenames and SHA-256. If unsupported, examine the original separately with official [bundletool](https://developer.android.com/tools/bundletool) (e.g. `bundletool validate --bundle="private-release-check/dist/candidate.aab"` and `bundletool dump manifest --bundle="private-release-check/dist/candidate.aab"` using your installed bundletool command). Do not waive the blocked check.
+
+같은 식별 정보의 다른 파일도 기대 해시와 다르면 차단합니다. 미완료 검사에서는 선언 해시가 남아 있어도 관측 식별 정보·해시가 null이며 통과하지 않습니다. 식별자·경로·다이제스트가 기록되는 리포트는 비공개로 보관하세요. 미지원 형식은 공식 bundletool로 별도 검증하되 자동으로 통과 처리하지 않습니다.
+
+Rehash the exact handoff artifact immediately before any separately authorized upload with the same OS-specific hash command, compare the independently recorded value, and confirm the actual uploader destination separately. Do not use the synthetic demo on private artifacts. See [iOS and multiple slots](../tools/release-matrix/README.md) and [AAB identity guide](../tools/release-matrix/docs/AAB-IDENTITY.md).
+
+별도로 승인된 업로드 직전에 실제 전달 파일의 해시를 다시 계산하고 독립 기록과 비교하세요. 실제 원격 제출 대상도 별도로 확인합니다. 합성 데모에는 실제 파일을 넣지 마세요.
 
 ## Scope
 
-Release Matrix checks a bounded packaged identity subset and compares it to intent. It neither signs nor modifies or uploads artifacts. Unsupported legitimate encodings can exit 2; the test fixture is intentionally not a real app, and a local match is not evidence of bundle validity, store review/approval, remote routing, version history, parallel-upload safety, app runtime, verified provenance or actual deployment.
+Release Matrix checks a bounded packaged identity subset against intent and optionally compares a caller-declared digest after stable inspection. It neither signs nor modifies or uploads artifacts. Unsupported legitimate encodings can exit 2; the test fixture is intentionally not a real app, and a local match is not evidence of bundle validity, store review/approval, remote routing, version history, parallel-upload safety, app runtime, verified provenance or actual deployment.
 
-이 도구는 지원되는 범위의 패키지 식별 정보만 읽고 기대값과 비교합니다. 정상 번들이더라도 미지원 형식이면 종료 2가 될 수 있습니다. 실제 업로더의 대상이 별도로 주어지지 않았다면 원격 업로드 경로를 확인할 수 없고, 동시 업로드 충돌이나 스토어 상태도 검증하지 않습니다. 서명·설치·배포·심사 승인·전체 패키지 유효성의 증명이 아닙니다.
+이 도구는 지원되는 범위의 패키지 식별 정보와 선택적으로 선언된 해시를 기대값과 비교합니다. 정상 번들이더라도 미지원 형식이면 종료 2가 될 수 있습니다. 이 CLI는 실제 업로더의 원격 대상을 확인하지 않으며, 동시 업로드 충돌이나 스토어 상태도 검증하지 않습니다. 서명·설치·배포·심사 승인·전체 패키지 유효성의 증명이 아닙니다.
 
 ### When to use other tools / 다른 도구와의 역할
 

@@ -2,7 +2,7 @@
 
 **Local identity preflight, not Android bundle validation. / 로컬 식별 정보 확인 도구이며 Android 번들 유효성 검사기가 아닙니다.**
 
-Release Matrix reads the **packaged artifact itself**, not the Android project's source `AndroidManifest.xml`, Gradle configuration, filename or a sidecar. The AAB extension is a conservative subset parser for the base module's compiled manifest. A valid bundle may be outside that subset; an unsupported artifact returns exit 2 rather than a guessed match.
+Release Matrix reads the **packaged artifact itself**, not the Android project's source `AndroidManifest.xml`, Gradle configuration, filename or a sidecar. The AAB extension is a conservative subset parser for the base module's compiled manifest. A valid bundle may be outside that subset; an unsupported artifact returns exit 2 rather than a guessed match. Optional `expected_sha256` is compared only after stable inspection succeeds.
 
 ---
 
@@ -10,17 +10,17 @@ Release Matrix reads the **packaged artifact itself**, not the Android project's
 
 ### 1. 어떤 문제를 해결하나요?
 
-하나의 모노레포에서 비슷한 이름의 Android/iOS 앱을 동시에 빌드하면, 다른 앱의 AAB나 이전 빌드가 제출 단계로 전달될 수 있습니다. Release Matrix는 계획에 기록한 앱 ID, 표시 버전, 빌드 번호를 **실제 패키지에서 읽은 값**과 비교합니다. 동일한 파일을 읽기 전후에 SHA-256으로 검사하고, 기대값과 관측값, 검증된 파일 SHA-256을 JSON으로 남깁니다.
+하나의 모노레포에서 비슷한 이름의 Android/iOS 앱을 동시에 빌드하면, 다른 앱의 AAB나 이전 빌드가 제출 단계로 전달될 수 있습니다. Release Matrix는 계획에 기록한 앱 ID, 표시 버전, 빌드 번호를 **실제 패키지에서 읽은 값**과 비교합니다. 신뢰하는 최종 빌드에서 독립적으로 기록한 해시를 선택적으로 `expected_sha256`에 고정할 수 있습니다. 동일한 파일을 읽기 전후에 SHA-256으로 검사하고, 기대값과 관측값, 검증된 파일 SHA-256을 JSON으로 남깁니다.
 
 아래 Python 예제는 **직접 만든 합성 데이터**입니다. AAPT2, Gradle, Android Studio, bundletool 빌드의 산출물이 아니며 설치 가능성이나 Google Play 제출 가능성을 보여주지 않습니다. 이 예제와 별도로, 원본 최소 테스트 manifest를 공식 AAPT2·Android SDK·bundletool로 변환하고 검증한 [도구 재현 기록](AAB-EVIDENCE.md)을 확인할 수 있습니다. 실제 서비스 앱이나 서명·설치 시험은 아닙니다.
 
-### 2. 1분 체험
+### 2. 합성 예제 체험
 
-`tools/release-matrix` 디렉터리에서 실행합니다. Rust·Cargo와 Python 3가 필요합니다. Cargo 최초 빌드 시 잠금 파일에 명시된 공개 의존성 설치가 필요할 수 있지만, 만들어진 실행 파일은 인터넷이나 계정을 사용하지 않습니다.
+`tools/release-matrix` 디렉터리에서 실행합니다. rustup에 설치된 Rust 1.101.0 툴체인과 Python 3가 필요합니다. Cargo 최초 빌드 시 잠금 파일에 명시된 공개 의존성 설치가 필요할 수 있지만, 만들어진 실행 파일은 인터넷이나 계정을 사용하지 않습니다.
 
 ```sh
 python3 examples/generate_aab_demo.py --out aab-ok --scenario match
-cargo run --locked -- verify --plan aab-ok/release-plan.toml --dist aab-ok/dist --format json
+cargo +1.101.0 run --locked -- verify --plan aab-ok/release-plan.toml --dist aab-ok/dist --format json
 ```
 
 예상 결과: `outcome: "match"`, Android 슬롯의 `observed` 값은 다음과 같습니다.
@@ -43,7 +43,7 @@ cargo run --locked -- verify --plan aab-ok/release-plan.toml --dist aab-ok/dist 
 
 ```sh
 python3 examples/generate_aab_demo.py --out aab-old --scenario mismatch
-cargo run --locked -- verify --plan aab-old/release-plan.toml --dist aab-old/dist --format json
+cargo +1.101.0 run --locked -- verify --plan aab-old/release-plan.toml --dist aab-old/dist --format json
 ```
 
 `--format text`로 실행하면 다음과 같이 표시됩니다.
@@ -58,11 +58,11 @@ Mismatch (identity preflight only; no store submission).
 이 경우에는 **종료 1이 정상적인 검출 결과**입니다. 종료 코드가 0이 아니면 CI에서 제출을 중지하도록 구성하세요. 예제가 생성하는 폴더는 새 경로여야 하며 기존 데이터에 덮어쓰지 않습니다.
 
 ```sh
-cargo build --locked --release
+cargo +1.101.0 build --locked --release
 python3 examples/verify_aab_examples.py ./target/release/release-matrix
 ```
 
-이 검증 스크립트는 5종을 독립 임시 폴더에 생성하고 실제 CLI의 종료 코드, JSON 필드 및 SHA-256, 반복 실행 결과와 입력 변경 여부를 확인합니다. Windows에서는 환경에 따라 `python3` 대신 `py -3`, 실행 파일에 `.exe`를 붙여 사용할 수 있습니다. Windows/macOS 네이티브 실행은 별도 검증이 필요합니다.
+이 검증 스크립트는 5종을 독립 임시 폴더에 생성하고 실제 CLI의 종료 코드, JSON 필드 및 SHA-256, 반복 실행 결과와 입력 변경 여부를 확인합니다. Windows에서는 환경에 따라 `python3` 대신 `py -3`, 실행 파일에 `.exe`를 붙여 사용할 수 있습니다. 별도의 [PR #2 자동 데모](https://github.com/torisKR/toris-indie-app-harness/actions/runs/52711655289)는 해시 계획 필드 추가 전 Linux/macOS/Windows에서 성공했습니다. 독립 AAB 검사·adversarial 테스트는 Linux에서 실행했습니다.
 
 ### 3. 내 프로젝트에 적용하기
 
@@ -79,6 +79,8 @@ app_id = "com.example.forest"
 version = "1.4.0"
 build = "130"
 destination = "com.example.forest"
+# Optional: replace with trusted final build digest
+expected_sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 ```
 
 - `artifact`: 지정한 `dist` 하위 상대 경로, 소문자 `.aab` 확장자.
@@ -86,18 +88,19 @@ destination = "com.example.forest"
 - `version`: 정확한 `android:versionName` 문자열.
 - `build`: 양의 정수 `android:versionCode`를 앞자리 0이나 부호 없이 문자열로 기록합니다.
 - `destination`: Android에서는 `app_id`와 같아야 하는 **로컬 선언값**입니다. 실제 Play Console 계정·앱 연결은 확인하지 않습니다.
+- `expected_sha256`: 선택 사항. 신뢰하는 최종 빌드에서 별도로 기록한 실제 해시로 예시를 바꾸세요. 이전 버전 CLI는 새 필드를 지원하지 않습니다.
 
 ```sh
-release-matrix verify --plan release-plan.toml --dist ./dist --format json
+release-matrix verify --plan "release-plan.toml" --dist "./dist" --format json
 ```
 
 iOS 계획과 섞어서 작성할 수 있습니다. 슬롯 ID, 파일 경로(ASCII 대소문자 변형 포함), 같은 플랫폼의 앱 ID 및 목적지 ID가 중복되지 않아야 합니다.
 
 | 종료 코드 | 의미 / 후속 처리 |
 | --- | --- |
-| 0 | 모든 슬롯의 지원된 로컬 식별 정보가 정확히 일치. 다음 단계에서 같은 파일 SHA-256을 다시 확인하세요. |
-| 1 | 알고 있는 불일치: 버전·앱 ID·빌드가 다르거나 파일 누락·초과 등. 올바른 빌드를 골라 다시 검사하세요. |
-| 2 | 안전하게 판별하지 못함: 지원하지 않는 인코딩, 모호한/잘못된 메타데이터, 읽기 실패 등의 경우. 실패를 무시하거나 기대값을 바꿔 통과시키지 마세요. |
+| 0 | 모든 슬롯의 지원된 로컬 식별 정보와 선언 해시가 정확히 일치. 다음 단계에서 같은 파일 SHA-256을 다시 확인하세요. |
+| 1 | 알고 있는 불일치: 버전·앱 ID·빌드·선언 해시가 다르거나 파일 누락·초과 등. 올바른 빌드를 골라 다시 검사하세요. |
+| 2 | 안전하게 판별하지 못함: 지원하지 않는 인코딩, 모호한/잘못된 메타데이터, 읽기 실패 등의 경우. 해시가 일치해도 미지원 형식은 통과하지 않습니다. 실패를 무시하거나 기대값을 바꿔 통과시키지 마세요. |
 
 `outcome: "match"`는 로컬 검증 조건을 만족했다는 뜻입니다. 버전이 불일치했지만 메타데이터를 정상적으로 읽은 파일은 JSON에 해당 값과 파일 해시가 표시될 수 있습니다. 관측값을 확정하지 못한 경우에는 `observed: null`이고 검증된 `artifact_sha256`도 없으므로 제출 판단에 사용하지 마세요.
 
@@ -116,7 +119,7 @@ iOS 계획과 섞어서 작성할 수 있습니다. 슬롯 ID, 파일 경로(ASC
 
 ### 5. SHA-256의 한계
 
-파일 SHA-256은 로컬 파일의 정확한 바이트를 식별하기 위한 해시입니다. Release Matrix는 동일한 열린 파일을 검사 전후로 해싱하고 차이를 검출합니다. **서명 검증, 패키지 진위, 출처·빌드 provenance 또는 실제 업로드 바이트가 동일하다는 원격 증명은 아닙니다.** 신뢰할 수 있는 안정적인 CI 디렉터리에서 실행하고, 업로드 직전에도 동일한 경로만 아니라 파일 SHA-256을 검증하세요. 사용자 데이터나 API 키를 계획·예제·공개 로그에 넣지 마세요.
+파일 SHA-256은 로컬 파일의 정확한 바이트를 식별하기 위한 해시입니다. 필요한 서명이 끝난 신뢰하는 최종 빌드에서 전달 전에 기록한 SHA-256을 `expected_sha256`에 넣을 수 있습니다. 공백·접두사 없는 ASCII 소문자 16진수 64자이며, 생략 시 기존 식별 정보 검사입니다. 안정적인 관측값이 다르면 `ARTIFACT_SHA256_MISMATCH`(종료 1), 미지원 형식은 해시가 같아도 종료 2입니다. [내 산출물 검사 예제](../../../docs/QUICKSTART.md#your-artifact)를 참고하세요. Release Matrix는 동일한 열린 파일을 검사 전후로 해싱하고 차이를 검출합니다. **서명 검증, 패키지 진위, 출처·빌드 provenance 또는 실제 업로드 바이트가 동일하다는 원격 증명은 아닙니다.** 신뢰할 수 있는 안정적인 CI 디렉터리에서 실행하고, 업로드 직전에도 동일한 경로만 아니라 파일 SHA-256을 검증하세요. 사용자 데이터나 API 키를 계획·예제·공개 로그에 넣지 마세요.
 
 ---
 
@@ -134,24 +137,24 @@ From `tools/release-matrix` with Rust/Cargo and Python 3:
 
 ```sh
 python3 examples/generate_aab_demo.py --out aab-ok --scenario match
-cargo run --locked -- verify --plan aab-ok/release-plan.toml --dist aab-ok/dist --format json
+cargo +1.101.0 run --locked -- verify --plan aab-ok/release-plan.toml --dist aab-ok/dist --format json
 ```
 
 The fixture expects `com.example.forest`, versionName `1.4.0`, versionCode `130`. `match` returns 0. `mismatch` packages versionCode 129 and returns 1 with `BUILD_MISMATCH`; `incomplete` uses plain XML instead of protobuf and returns 2; `mixed` packages one synthetic Android manifest and one binary plist IPA and returns 0 for both; `streamed` packages a Deflate member with a classic data descriptor and raw-only versionName, then expects 0. Pick new directories each time; the generator refuses to overwrite existing output.
 
 ```sh
-cargo build --locked --release
+cargo +1.101.0 build --locked --release
 python3 examples/verify_aab_examples.py ./target/release/release-matrix
 ```
 
-The script runs the real executable against all five scenarios, checks exact identities, expected exit codes and JSON, plan/artifact SHA-256, repeated results, and unchanged fixture bytes. On Windows, `py -3` and a `.exe` binary path may be needed. Native Windows/macOS testing is separate.
+The script runs the real executable against all five scenarios, checks exact identities, expected exit codes and JSON, plan/artifact SHA-256, repeated results, and unchanged fixture bytes. On Windows, `py -3` and a `.exe` binary path may be needed. The separate [PR #2 quick demo](https://github.com/torisKR/toris-indie-app-harness/actions/runs/52711655289) passed on hosted Linux/macOS/Windows before the plan-pin feature; independent AAB probes ran on Linux.
 
 ### 3. Your release plan
 
 Use the TOML example above with `platform = "android"`, a portable relative lowercase `.aab` artifact path inside your dist directory, the expected application ID, versionName, positive canonical decimal versionCode (represented as a string), and a destination equal to the application ID. That destination is a declared local value, not proof of a real Google Play app/account association. iOS and Android slots may be mixed; their IDs, paths and per-platform identities/destinations must be unique.
 
 ```sh
-release-matrix verify --plan release-plan.toml --dist ./dist --format json
+release-matrix verify --plan "release-plan.toml" --dist "./dist" --format json
 ```
 
 - Exit **0**: all supported local identity checks matched. Recheck the exact artifact hash before the next handoff.
@@ -170,7 +173,7 @@ Three separately generated minimal official-tool fixtures all passed bundletool 
 
 ### 5. Trust boundaries
 
-SHA-256 identifies inspected bytes, not an author or signer. The same open file is hashed before and after metadata inspection; run in a stable, trusted workspace and verify the artifact again just before upload. The CLI does not verify signatures, provenance attestations, bundle validity, delivery module behavior, installability, any Android SDK execution, Play policy, CI, review, submission, or actual store approval. A local match cannot establish any of those facts. Do not put credentials or private identifiers in shared fixtures or logs.
+SHA-256 identifies inspected bytes, not an author or signer. Pin the independently recorded final candidate digest (after signing if applicable) with optional `expected_sha256`, exactly 64 lowercase ASCII hexadecimal characters; legacy plans omit it. Stable digest mismatch is exit 1; unsupported metadata remains exit 2 even with a correct pin. See [the own-artifact example](../../../docs/QUICKSTART.md#your-artifact). The same open file is hashed before and after metadata inspection; run in a stable, trusted workspace and verify the artifact again just before upload. The CLI does not verify signatures, provenance attestations, bundle validity, delivery module behavior, installability, any Android SDK execution, Play policy, CI, review, submission, or actual store approval. A local match cannot establish any of those facts. Do not put credentials or private identifiers in shared fixtures or logs.
 
 ### Primary references
 

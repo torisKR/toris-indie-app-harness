@@ -27,6 +27,7 @@ pub struct Slot {
     pub version: String,
     pub build: String,
     pub destination: String,
+    pub expected_sha256: Option<String>,
 }
 #[derive(Debug, Clone, Serialize)]
 pub struct Identity {
@@ -167,6 +168,14 @@ pub fn load(path: &Path) -> Result<(Plan, String), &'static str> {
             || !safe_value(&slot.build)
         {
             return Err("Invalid slot identity, metadata, or artifact path.");
+        }
+        if slot.expected_sha256.as_ref().is_some_and(|digest| {
+            digest.len() != 64
+                || !digest
+                    .bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        }) {
+            return Err("Expected SHA-256 must be exactly 64 lowercase hexadecimal characters.");
         }
         let platform = match slot.platform {
             Platform::Ios => {

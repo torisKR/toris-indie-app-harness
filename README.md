@@ -2,7 +2,7 @@
 
 **잘못된 앱이나 이전 빌드의 AAB·IPA를 제출하기 전에 찾아내는 로컬 우선 출시 검증 도구.**
 
-**Catch a wrong-app or stale mobile release candidate before handoff.** Compare a reviewed release plan with the identity and SHA-256 of the actual packaged bytes.
+**Catch a wrong-app or stale mobile release candidate before handoff.** Compare packaged identity with your reviewed release plan; optionally pin the SHA-256 recorded independently by a trusted final build.
 
 [한국어 · English: 한 명령 AAB 체험 / one-command AAB quickstart](docs/QUICKSTART.md) (도구 설치 및 최초 빌드 시간 별도 / setup and first compilation time excluded)
 
@@ -15,7 +15,7 @@
 | 기대 앱 ID `com.example.releasematrix` | Match · exit **0** |
 | 틀린 앱 ID `com.example.wrongapp` | `APP_ID_MISMATCH` · exit **1** |
 
-저장소를 내려받고 루트에서 실행하세요. Python 3.10+와 Rust/Cargo(1.101.0 툴체인)가 준비되어 있으면 계획 파일을 직접 작성할 필요가 없습니다. From a checkout with these tools ready:
+저장소를 내려받고 루트에서 실행하세요. Python 3.10+와 rustup(1.101.0 Rust/Cargo 툴체인)이 준비되어 있으면 계획 파일을 직접 작성할 필요가 없습니다. From a checkout with these tools ready:
 
 ```sh
 python3 tools/release-matrix/scripts/quick_demo.py
@@ -27,11 +27,11 @@ Windows PowerShell:
 py -3 tools/release-matrix/scripts/quick_demo.py
 ```
 
-[최초 준비·설치·내 AAB 검사 / First setup, installation and your own AAB →](docs/QUICKSTART.md#run)
+[최초 준비·설치 / Setup and installation →](docs/QUICKSTART.md#run) · [내 최종 AAB와 해시 검사 / Verify your own final AAB →](docs/QUICKSTART.md#your-artifact)
 
-이것은 지원되는 AAB/IPA의 로컬 식별 정보와 선언한 대상의 비교입니다. 서명·설치·스토어 심사·실제 업로더의 원격 대상·동시 제출 충돌·전체 패키지 유효성은 확인하지 않습니다. 정책 관련 스킬과 다른 출시 운영 CLI도 독립적으로 사용할 수 있습니다.
+지원되는 AAB/IPA의 로컬 식별 정보를 선언한 대상과 비교합니다. 신뢰하는 최종 빌드 단계에서 독립적으로 기록한 해시를 `expected_sha256`에 넣으면 실제 파일 해시도 일치해야 합니다. 서명·설치·스토어 심사·실제 업로더의 원격 대상·동시 제출 충돌·전체 패키지 유효성은 확인하지 않습니다. 정책 관련 스킬과 다른 출시 운영 CLI도 독립적으로 사용할 수 있습니다.
 
-The same original, unsigned, official-tool-generated fixture matches a reviewed plan and fails when the expected target changes. No SDK setup or store credentials are required for this demo. This is not a signing, publishing, store approval, remote-routing or parallel-upload verifier.
+The same original, unsigned fixture matches one reviewed plan and fails the wrong-target plan. The demo pins the fixture independently; an own-artifact plan can optionally pin the trusted expected digest. No SDK setup or store credentials are required for this demo. This is not a signing, publishing, store approval, remote-routing or parallel-upload verifier.
 
 > 초기 버전입니다. Linux 로컬 검증과 공개 hosted CI, macOS/Windows, native SDK 실행을 구분합니다. 실제 검증 기록을 [VERIFICATION.md](VERIFICATION.md)에서 확인하세요. 로컬 테스트만으로 실제 출시·정산·신고를 보장하지 않습니다.
 
@@ -44,7 +44,7 @@ The same original, unsigned, official-tool-generated fixture matches a reviewed 
 | 앱 제작 | 앱별 manifest와 로컬 경로/선언 확인; 실행 결과로 오인하지 않음 |
 | 모노레포 CI | 전체 Git 변경 기록과 선언된 경로로 영향 앱 계산; 미확인 경로·불완전 diff는 전체 선택 |
 | PR 병합 준비 | 검토된 필수 체크의 정확한 head SHA·App ID·run ID 증거 비교; 모호·누락·실패 차단 |
-| 출시 준비 | 실제 IPA와 지원 AAB의 주 앱 ID·버전·빌드·SHA-256 확인; 미지원 인코딩 차단 |
+| 출시 준비 | 실제 IPA와 지원 AAB의 주 앱 ID·버전·빌드·SHA-256 확인; 선택적 신뢰 해시 일치 확인; 미지원 인코딩 차단 |
 | Play 앱 이전 | 배치·패키지별 접수·승인·완료·7개 사후 확인 기록 구분 |
 | 스토어 알림 | 같은 스레드의 별개 통지와 같은 Apple 제출의 중복 이슈 통지 구분 |
 | Play 수수료 | 지원 earnings CSV에서 구분값·부호 금액·환불/조정을 보존 |

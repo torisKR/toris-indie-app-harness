@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "calendar-request",
+      "batch_id": "demo-batch",
+      "package": "com.example.calendar",
+      "kind": "requested"
+    },
+    {
+      "id": "runner-request",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "requested"
+    },
+    {
+      "id": "calendar-accept",
+      "batch_id": "demo-batch",
+      "package": "com.example.calendar",
+      "kind": "accepted"
+    },
+    {
+      "id": "runner-accept",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "accepted"
+    },
+    {
+      "id": "runner-complete",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "completed"
+    },
+    {
+      "id": "runner-owner",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "target_ownership"
+    },
+    {
+      "id": "runner-tests",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "test_groups"
+    },
+    {
+      "id": "runner-services",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "linked_services"
+    },
+    {
+      "id": "runner-billing",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "billing"
+    },
+    {
+      "id": "runner-ads",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "ad_integrations"
+    },
+    {
+      "id": "runner-records",
+      "batch_id": "demo-batch",
+      "package": "com.example.runner",
+      "kind": "settlement_records"
+    }
+  ]
+}

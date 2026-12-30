@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "attempts": 2,
+    "pass": 0,
+    "fail": 2,
+    "incomplete": 0,
+    "unique_events": 10,
+    "replayed_events": 0
+  },
+  "attempts": [
+    {
+      "attempt_id": "demo-double",
+      "expected_units": 6,
+      "earned_callbacks": 1,
+      "grant_events": 2,
+      "dismissed": true,
+      "failed": false,
+      "finalized": true,
+      "status": "fail",
+      "violations": [
+        "multiple_grants"
+      ]
+    },
+    {
+      "attempt_id": "demo-missing",
+      "expected_units": 6,
+      "earned_callbacks": 1,
+      "grant_events": 0,
+      "dismissed": true,
+      "failed": false,
+      "finalized": true,
+      "status": "fail",
+      "violations": [
+        "missing_grant"
+      ]
+    }
+  ],
+  "limits": {
+    "sdk_callbacks": "not_evaluated",
+    "receipt_authenticity": "not_evaluated",
+    "actual_player_balance": "not_evaluated",
+    "production_ad_revenue": "not_evaluated"
+  }
+}

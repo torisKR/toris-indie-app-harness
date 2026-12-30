@@ -1,0 +1,155 @@
+name: Offline contract fixtures
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+jobs:
+  rust-cli:
+    name: "Rust fixture / ${{ matrix.os }} / ${{ matrix.crate }}"
+    runs-on: "${{ matrix.os }}"
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        crate: [manifest-core, release-matrix, transfer-audit, store-notice-audit, play-fee-audit, reward-guard, impact-plan, ci-head-audit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Verify exact checked out commit
+        shell: bash
+        env:
+          EXPECTED_SHA: "${{ github.event.pull_request.head.sha || github.sha }}"
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy
+      - name: Fetch locked build dependencies
+        working-directory: "tools/${{ matrix.crate }}"
+        run: cargo +1.101.0 fetch --locked
+      - name: Format
+        working-directory: "tools/${{ matrix.crate }}"
+        run: cargo +1.101.0 fmt --all -- --check
+      - name: Lint
+        working-directory: "tools/${{ matrix.crate }}"
+        run: cargo +1.101.0 clippy --offline --locked --all-targets -- -D warnings
+      - name: Test
+        working-directory: "tools/${{ matrix.crate }}"
+        run: cargo +1.101.0 test --offline --locked --all-targets
+      - name: Build
+        working-directory: "tools/${{ matrix.crate }}"
+        run: cargo +1.101.0 build --offline --release --locked
+
+      - name: Independent packaged AAB identity acceptance and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'release-matrix'
+        working-directory: tools/release-matrix
+        run: |
+          python3 examples/verify_aab_examples.py target/release/release-matrix
+          python3 qa/acceptance.py target/release/release-matrix --official-fixture examples/official-aab-fixtures/base/original.aab --official-major examples/official-aab-fixtures/major/original.aab --official-ref examples/official-aab-fixtures/version-reference/original.aab --report /tmp/aab-qa.json
+          python3 qa/adversarial_aab.py target/release/release-matrix --official examples/official-aab-fixtures/base/original.aab --report /tmp/aab-security.json
+
+      - name: Independent Play earnings acceptance and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'play-fee-audit'
+        working-directory: tools/play-fee-audit
+        run: |
+          python3 verify_examples.py target/release/play-fee-audit
+          python3 qa/fee_acceptance.py target/release/play-fee-audit
+          python3 qa/probe_fee.py target/release/play-fee-audit --seed-cases 500
+
+      - name: Independent transfer acceptance and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'transfer-audit'
+        working-directory: tools/transfer-audit
+        run: |
+          python3 qa/transfer_acceptance.py target/release/play-transfer-audit
+          python3 qa/transfer_cli_smoke.py target/release/play-transfer-audit
+          python3 qa/probe.py target/release/play-transfer-audit /tmp/transfer-probes.json
+          python3 qa/property_probe.py target/release/play-transfer-audit /tmp/transfer-properties.json
+      - name: Independent store notice acceptance and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'store-notice-audit'
+        working-directory: tools/store-notice-audit
+        run: |
+          python3 qa/notice_acceptance.py target/release/store-notice-audit
+          python3 qa/notice_cli_smoke.py target/release/store-notice-audit
+          python3 qa/probe.py target/release/store-notice-audit /tmp/notice-probes.json
+          python3 qa/property_probe.py target/release/store-notice-audit /tmp/notice-properties.json
+
+      - name: Independent reward trace acceptance and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'reward-guard'
+        working-directory: tools/reward-guard
+        run: |
+          python3 verify_examples.py target/release/reward-guard
+          python3 qa/reward_acceptance.py target/release/reward-guard --report /tmp/reward-acceptance.json
+          python3 qa/security_probe.py target/release/reward-guard --report /tmp/reward-probes.json --seed-cases 500
+
+      - name: Independent impact-plan acceptance, Git guide and adversarial probes
+        if: runner.os == 'Linux' && matrix.crate == 'impact-plan'
+        working-directory: tools/impact-plan
+        run: |
+          python3 examples/verify_examples.py target/release/impact-plan
+          python3 examples/verify_git_guide.py target/release/impact-plan
+          python3 qa/acceptance.py target/release/impact-plan --report /tmp/impact-acceptance.json
+          python3 qa/adversarial.py target/release/impact-plan
+
+      - name: Independent CI-head audit evidence and malformed input probes
+        if: runner.os == 'Linux' && matrix.crate == 'ci-head-audit'
+        working-directory: tools/ci-head-audit
+        run: |
+          python3 examples/verify_examples.py target/release/ci-head-audit
+          python3 qa/verify_workflow.py
+          python3 qa/acceptance.py target/release/ci-head-audit --report /tmp/ci-head-acceptance.json
+          python3 qa/adversarial_ci.py target/release/ci-head-audit --report /tmp/ci-head-security.json
+
+  synthetic-finance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Verify exact checked out commit
+        shell: bash
+        env:
+          EXPECTED_SHA: "${{ github.event.pull_request.head.sha || github.sha }}"
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - name: Run synthetic reconciliation
+        working-directory: examples/business-finance
+        run: python3 -m unittest discover -s tests -v
+
+  store-review-access:
+    name: "Store review evidence / ${{ matrix.os }}"
+    runs-on: "${{ matrix.os }}"
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: "${{ github.event.pull_request.head.sha || github.sha }}"
+      - name: Verify exact checked out commit
+        shell: bash
+        env:
+          EXPECTED_SHA: "${{ github.event.pull_request.head.sha || github.sha }}"
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6 pinned
+        with:
+          python-version: '3.12'
+      - name: Run local checklist unit tests (synthetic only)
+        working-directory: skills/store-review-access
+        run: python -B -m unittest discover -s tests -v
+
+      - name: Independent synthetic review evidence probes
+        if: runner.os == 'Linux'
+        working-directory: skills/store-review-access
+        run: |
+          python -B qa/acceptance.py scripts/check_evidence.py --report /tmp/review-access-qa.json --jobs 4
+          python -B qa/security_suite.py scripts/check_evidence.py

@@ -1,0 +1,251 @@
+[
+  {
+    "name": "01-direct",
+    "file": "01-direct.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter"
+      ],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "02-shared",
+    "file": "02-shared.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "tasks-expo"
+      ],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "03-rename",
+    "file": "03-rename.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot"
+      ],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "04-copy",
+    "file": "04-copy.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "05-global",
+    "file": "05-global.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "global_path"
+      ]
+    }
+  },
+  {
+    "name": "06-unknown",
+    "file": "06-unknown.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "unknown_path"
+      ]
+    }
+  },
+  {
+    "name": "07-empty",
+    "file": "07-empty.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 0,
+      "selected_apps": [],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "08-ancestor",
+    "file": "08-ancestor.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "puzzle-godot"
+      ],
+      "fallback_reasons": []
+    }
+  },
+  {
+    "name": "09-prefix-boundary",
+    "file": "09-prefix-boundary.z",
+    "complete": true,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": true,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "unknown_path"
+      ]
+    }
+  },
+  {
+    "name": "10-global-and-unknown",
+    "file": "10-global-and-unknown.z",
+    "complete": false,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": false,
+      "change_records": 2,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "global_path",
+        "incomplete_diff",
+        "unknown_path"
+      ]
+    }
+  },
+  {
+    "name": "11-incomplete-direct",
+    "file": "01-direct.z",
+    "complete": false,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": false,
+      "change_records": 1,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "incomplete_diff"
+      ]
+    }
+  },
+  {
+    "name": "12-incomplete-empty",
+    "file": "07-empty.z",
+    "complete": false,
+    "exit": 0,
+    "output": {
+      "schema_version": 1,
+      "scope": "declared-path-impact-only",
+      "executed": false,
+      "complete_asserted": false,
+      "change_records": 0,
+      "selected_apps": [
+        "habit-flutter",
+        "puzzle-godot",
+        "tasks-expo"
+      ],
+      "fallback_reasons": [
+        "incomplete_diff"
+      ]
+    }
+  },
+  {
+    "name": "13-truncated-rename",
+    "file": "13-truncated-rename.z",
+    "complete": true,
+    "exit": 2
+  },
+  {
+    "name": "14-unmerged",
+    "file": "14-unmerged.z",
+    "complete": true,
+    "exit": 2
+  },
+  {
+    "name": "15-missing-final-nul",
+    "file": "15-missing-final-nul.z",
+    "complete": true,
+    "exit": 2
+  }
+]

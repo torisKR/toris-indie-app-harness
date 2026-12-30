@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "row_count": 8,
+  "review_row_count": 0,
+  "blank_fee_description_rows": 0,
+  "groups": [
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Paid app",
+      "group_id": null,
+      "first_usd_1m_eligible": "unknown",
+      "transaction_type": "Google fee",
+      "fee_description": "NEW_INSTALL",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-10.000000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Paid app",
+      "group_id": "00042",
+      "first_usd_1m_eligible": "no",
+      "transaction_type": "Google fee",
+      "fee_description": "APPS_GAMES_PROGRAM",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-200.000000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Paid app",
+      "group_id": "00042",
+      "first_usd_1m_eligible": "no",
+      "transaction_type": "Google fee",
+      "fee_description": "APPS_GAMES_PROGRAM_NEW_INSTALL",
+      "merchant_currency": "KRW",
+      "row_count": 2,
+      "amount": "-175.750000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Paid app",
+      "group_id": "00042",
+      "first_usd_1m_eligible": "no",
+      "transaction_type": "Google fee refund",
+      "fee_description": "APPS_GAMES_PROGRAM_NEW_INSTALL",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "25.750000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Subscription",
+      "group_id": "00042",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee",
+      "fee_description": "SUBSCRIPTIONS",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-100.000000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "KR",
+      "product_type": "Subscription",
+      "group_id": "00099",
+      "first_usd_1m_eligible": "unknown",
+      "transaction_type": "Google fee",
+      "fee_description": "MEDIA_PARTNERSHIPS",
+      "merchant_currency": "USD",
+      "row_count": 1,
+      "amount": "-0.000001",
+      "review_required": false
+    },
+    {
+      "package": "com.example.game",
+      "buyer_country": "US",
+      "product_type": "One-time product",
+      "group_id": "00099",
+      "first_usd_1m_eligible": "unknown",
+      "transaction_type": "Google fee",
+      "fee_description": "EXTERNAL_WEB_LINK",
+      "merchant_currency": "USD",
+      "row_count": 1,
+      "amount": "-0.250000",
+      "review_required": false
+    }
+  ],
+  "limitations": {
+    "fee_rate": "not_evaluated",
+    "eligibility": "not_evaluated",
+    "install_cohort": "not_evaluated",
+    "payout": "not_evaluated",
+    "tax": "not_evaluated",
+    "currency_conversion": "not_evaluated"
+  }
+}

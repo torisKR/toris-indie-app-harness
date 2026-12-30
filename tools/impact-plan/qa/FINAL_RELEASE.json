@@ -1,0 +1,19 @@
+{
+  "groups_passed": {
+    "boundary": 24,
+    "cli-file": 13,
+    "fixed": 54,
+    "git": 7,
+    "negative": 166,
+    "seeded": 600
+  },
+  "passed": 864,
+  "failed": 0,
+  "failures": [],
+  "cli_invocations": 1726,
+  "seed": 350919,
+  "seeded_cases": 600,
+  "elapsed_s": 61.476,
+  "binary_sha256": "d35e59460279a1d9fb5f1757990cb161a1ba666d52143ef95530d9a0db7ae87c",
+  "git": "git version 2.56.1"
+}

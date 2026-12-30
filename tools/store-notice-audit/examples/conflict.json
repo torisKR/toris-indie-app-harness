@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "notices": [
+    {"id":"demo-issue-a","thread_id":"demo-ios-thread","kind":"ios_review_issue","app_id":"9001","version":"1.0","submission_id":"demo-submission"},
+    {"id":"demo-issue-b","thread_id":"demo-ios-thread","kind":"ios_review_issue","app_id":"9002","version":"2.0","submission_id":"demo-submission"}
+  ]
+}

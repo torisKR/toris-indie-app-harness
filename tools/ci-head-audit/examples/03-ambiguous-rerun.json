@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshot_complete": true,
+  "required": [
+    {
+      "name": "Rust fixture / Linux",
+      "app_id": 4242
+    },
+    {
+      "name": "Rust fixture / macOS",
+      "app_id": 4242
+    },
+    {
+      "name": "Rust fixture / Windows",
+      "app_id": 4242
+    }
+  ],
+  "observed": [
+    {
+      "check_run_id": 101,
+      "name": "Rust fixture / Linux",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "check_run_id": 102,
+      "name": "Rust fixture / macOS",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "check_run_id": 103,
+      "name": "Rust fixture / Windows",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "check_run_id": 222,
+      "name": "Rust fixture / Linux",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ]
+}

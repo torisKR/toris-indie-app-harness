@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "id": "pending-01",
+      "batch_id": "demo-pending",
+      "package": "com.example.puzzle.demo",
+      "kind": "requested"
+    },
+    {
+      "id": "pending-02",
+      "batch_id": "demo-pending",
+      "package": "com.example.puzzle.demo",
+      "kind": "accepted"
+    }
+  ]
+}

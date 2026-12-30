@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshot_complete": true,
+  "required": [
+    {
+      "name": "\uc571 \ube4c\ub4dc / Linux",
+      "app_id": 4242
+    },
+    {
+      "name": "Rust fixture / macOS",
+      "app_id": 4242
+    },
+    {
+      "name": "Rust fixture / Windows",
+      "app_id": 4242
+    }
+  ],
+  "observed": [
+    {
+      "check_run_id": 101,
+      "name": "\uc571 \ube4c\ub4dc / Linux\u202e",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "check_run_id": 102,
+      "name": "Rust fixture / macOS",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "check_run_id": 103,
+      "name": "Rust fixture / Windows",
+      "app_id": 4242,
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

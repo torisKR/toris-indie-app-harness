@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "row_count": 5,
+  "review_row_count": 4,
+  "blank_fee_description_rows": 1,
+  "groups": [
+    {
+      "package": "com.example.study",
+      "buyer_country": "KR",
+      "product_type": "Future product",
+      "group_id": null,
+      "first_usd_1m_eligible": "no",
+      "transaction_type": "Charge",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "15.000000",
+      "review_required": true
+    },
+    {
+      "package": "com.example.study",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": null,
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee refund",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "5.000000",
+      "review_required": true
+    },
+    {
+      "package": "com.example.study",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "001",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Adjustment",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-1.234567",
+      "review_required": false
+    },
+    {
+      "package": "com.example.study",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "001",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Commerce revision",
+      "fee_description": "FUTURE_TAG",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-2.500000",
+      "review_required": true
+    },
+    {
+      "package": "com.example.study",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "001",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee",
+      "fee_description": "FUTURE_TAG",
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "-30.000000",
+      "review_required": true
+    }
+  ],
+  "limitations": {
+    "fee_rate": "not_evaluated",
+    "eligibility": "not_evaluated",
+    "install_cohort": "not_evaluated",
+    "payout": "not_evaluated",
+    "tax": "not_evaluated",
+    "currency_conversion": "not_evaluated"
+  }
+}

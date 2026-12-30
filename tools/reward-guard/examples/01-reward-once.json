@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "evt-01",
+      "attempt_id": "demo-reward",
+      "kind": "started",
+      "amount": 5
+    },
+    {
+      "event_id": "evt-02",
+      "attempt_id": "demo-reward",
+      "kind": "earned",
+      "amount": 5
+    },
+    {
+      "event_id": "evt-03",
+      "attempt_id": "demo-reward",
+      "kind": "granted",
+      "amount": 5
+    },
+    {
+      "event_id": "evt-04",
+      "attempt_id": "demo-reward",
+      "kind": "dismissed",
+      "amount": null
+    },
+    {
+      "event_id": "evt-05",
+      "attempt_id": "demo-reward",
+      "kind": "finalized",
+      "amount": null
+    }
+  ]
+}

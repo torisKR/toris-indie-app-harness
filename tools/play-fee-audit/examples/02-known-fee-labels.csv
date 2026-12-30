@@ -1,0 +1,9 @@
+Package ID,Buyer Country,Product Type,Group ID,First USD 1M Eligible,Transaction Type,Fee Description,Merchant Currency,Amount (Merchant Currency)
+com.example.game,KR,Paid app,00042,No,Google fee,APPS_GAMES_PROGRAM,KRW,-200
+com.example.game,KR,Paid app,00042,No,Google fee,APPS_GAMES_PROGRAM_NEW_INSTALL,KRW,-150
+com.example.game,KR,Paid app,00042,No,Google fee,APPS_GAMES_PROGRAM_NEW_INSTALL,KRW,-25.75
+com.example.game,KR,Paid app,00042,No,Google fee refund,APPS_GAMES_PROGRAM_NEW_INSTALL,KRW,25.75
+com.example.game,KR,Subscription,00042,Yes,Google fee,SUBSCRIPTIONS,KRW,-100
+com.example.game,KR,Subscription,00099,,Google fee,MEDIA_PARTNERSHIPS,USD,-0.000001
+com.example.game,US,One-time product,00099,,Google fee,EXTERNAL_WEB_LINK,USD,-0.25
+com.example.game,KR,Paid app,,,Google fee,NEW_INSTALL,KRW,-10

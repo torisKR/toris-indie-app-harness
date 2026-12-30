@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "notices": [
+    {
+      "id": "demo-msg-conflict",
+      "thread_id": "demo-play-thread-c",
+      "kind": "play_update_live",
+      "app_id": "com.example.focus.demo",
+      "version": null,
+      "submission_id": null
+    },
+    {
+      "id": "demo-msg-conflict",
+      "thread_id": "demo-play-thread-c",
+      "kind": "play_rating_live",
+      "app_id": "com.example.puzzle.demo",
+      "version": null,
+      "submission_id": null
+    }
+  ]
+}

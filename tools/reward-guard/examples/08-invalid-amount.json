@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "evt-01",
+      "attempt_id": "demo-invalid",
+      "kind": "started",
+      "amount": 4
+    },
+    {
+      "event_id": "evt-02",
+      "attempt_id": "demo-invalid",
+      "kind": "dismissed",
+      "amount": 4
+    }
+  ]
+}

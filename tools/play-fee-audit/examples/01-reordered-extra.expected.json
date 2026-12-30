@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "row_count": 7,
+  "review_row_count": 0,
+  "blank_fee_description_rows": 3,
+  "groups": [
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Adjustment",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "0.000000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Charge",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "1000.000000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 2,
+      "amount": "-200.250000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee",
+      "fee_description": "NEW_INSTALL",
+      "merchant_currency": "USD",
+      "row_count": 1,
+      "amount": "-1.250000",
+      "review_required": false
+    },
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "KR",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "yes",
+      "transaction_type": "Google fee refund",
+      "fee_description": null,
+      "merchant_currency": "KRW",
+      "row_count": 1,
+      "amount": "25.000001",
+      "review_required": false
+    },
+    {
+      "package": "com.example.puzzle",
+      "buyer_country": "US",
+      "product_type": "One-time product",
+      "group_id": "0007",
+      "first_usd_1m_eligible": "no",
+      "transaction_type": "Google fee",
+      "fee_description": "NEW_INSTALL",
+      "merchant_currency": "USD",
+      "row_count": 1,
+      "amount": "-1.000001",
+      "review_required": false
+    }
+  ],
+  "limitations": {
+    "fee_rate": "not_evaluated",
+    "eligibility": "not_evaluated",
+    "install_cohort": "not_evaluated",
+    "payout": "not_evaluated",
+    "tax": "not_evaluated",
+    "currency_conversion": "not_evaluated"
+  }
+}

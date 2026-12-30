@@ -1,0 +1,34 @@
+{
+  "01-reward-once.json": {
+    "exit": 0,
+    "expected": "01-reward-once.expected.json"
+  },
+  "02-late-callback-replay.json": {
+    "exit": 0,
+    "expected": "02-late-callback-replay.expected.json"
+  },
+  "03-interleaved-no-reward.json": {
+    "exit": 0,
+    "expected": "03-interleaved-no-reward.expected.json"
+  },
+  "04-grant-regressions.json": {
+    "exit": 1,
+    "expected": "04-grant-regressions.expected.json"
+  },
+  "05-finalization-boundary.json": {
+    "exit": 1,
+    "expected": "05-finalization-boundary.expected.json"
+  },
+  "06-order-and-amount.json": {
+    "exit": 1,
+    "expected": "06-order-and-amount.expected.json"
+  },
+  "07-invalid-event-id.json": {
+    "exit": 2,
+    "expected": null
+  },
+  "08-invalid-amount.json": {
+    "exit": 2,
+    "expected": null
+  }
+}

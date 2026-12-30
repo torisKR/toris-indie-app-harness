@@ -1,0 +1,341 @@
+[
+  {
+    "file": "01-all-pass.json",
+    "description": "three exact-head successful checks",
+    "exit": 0,
+    "output": {
+      "status": "pass",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "02-stale-and-wrong-app.json",
+    "description": "macOS success is on old SHA, Windows from other app",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "missing"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "missing"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "03-ambiguous-rerun.json",
+    "description": "two Linux records, different run IDs, one success one failure",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "ambiguous"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "04-incomplete-snapshot.json",
+    "description": "all checks pass, snapshot not complete",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": false
+    }
+  },
+  {
+    "file": "05-in-progress.json",
+    "description": "Linux in progress, macOS queued",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "not_success"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "not_success"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "06-non-success.json",
+    "description": "failed, neutral, and skipped checks are not success",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "not_success"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "not_success"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "not_success"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "07-empty-observed.json",
+    "description": "no observed checks",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "missing"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "missing"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "missing"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "08-extra-unrelated.json",
+    "description": "extra nonmatching records do not satisfy or block exact evidence",
+    "exit": 0,
+    "output": {
+      "status": "pass",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "09-case-sensitive-name.json",
+    "description": "Windows name case mismatch",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "missing"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "10-duplicate-run-id.json",
+    "description": "the same check run ID appears twice including unrelated record",
+    "exit": 2
+  },
+  {
+    "file": "11-missing-conclusion.json",
+    "description": "required explicit null key missing for a queued run",
+    "exit": 2
+  },
+  {
+    "file": "12-duplicate-key.json",
+    "description": "duplicate root completeness key",
+    "exit": 2
+  },
+  {
+    "file": "13-same-name-different-apps.json",
+    "description": "separate app identity pairs have distinct evidence",
+    "exit": 0,
+    "output": {
+      "status": "pass",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 5555,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "14-cancelled-check.json",
+    "description": "cancelled Windows check",
+    "exit": 1,
+    "output": {
+      "status": "blocked",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "Rust fixture / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "not_success"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "15-korean-name.json",
+    "description": "ordinary Korean check names work with exact identity matching",
+    "exit": 0,
+    "output": {
+      "status": "pass",
+      "head_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "checks": [
+        {
+          "name": "앱 빌드 / Linux",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / macOS",
+          "app_id": 4242,
+          "verdict": "pass"
+        },
+        {
+          "name": "Rust fixture / Windows",
+          "app_id": 4242,
+          "verdict": "pass"
+        }
+      ],
+      "snapshot_complete": true
+    }
+  },
+  {
+    "file": "16-bidi-control.json",
+    "description": "bidirectional override in a check name is invalid even on extra record",
+    "exit": 2
+  }
+]

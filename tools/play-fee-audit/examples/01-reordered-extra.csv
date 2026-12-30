@@ -1,0 +1,10 @@
+Description,Amount (Merchant Currency),Fee Description,Merchant Currency,Transaction Type,First USD 1M Eligible,Group ID,Product Type,Buyer Country,Package ID
+"synthetic, ""charge""",1000.0,,KRW,Charge,Yes,0007,One-time product,KR,com.example.puzzle
+"synthetic, ""duplicate""
+not an order ID",-100.125000,,KRW,Google fee,Yes,0007,One-time product,KR,com.example.puzzle
+"synthetic, ""duplicate""
+not an order ID",-100.125000,,KRW,Google fee,Yes,0007,One-time product,KR,com.example.puzzle
+synthetic refund,25.000001,,KRW,Google fee refund,Yes,0007,One-time product,KR,com.example.puzzle
+synthetic adjustment,-0.00,,KRW,Adjustment,Yes,0007,One-time product,KR,com.example.puzzle
+synthetic currency,-1.2500,NEW_INSTALL,USD,Google fee,Yes,0007,One-time product,KR,com.example.puzzle
+synthetic region,-1.000001,NEW_INSTALL,USD,Google fee,No,0007,One-time product,US,com.example.puzzle

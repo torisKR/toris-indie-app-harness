@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "fixture_origin": "2026-12-29 reconstruction, not byte-identical to original; all synthetic",
+  "execution_status": "NOT_RUN_FOR_RECONSTRUCTED_SKILLS",
+  "cases": [
+    {
+      "id": "account-01",
+      "skill": "play-account-and-transfer",
+      "prompt": "한국 인디 개발자입니다. Google Play 조직 개발자 계정 신원 인증이 끝났고 유료로 앱을 내려고 합니다. 판매자 지급 프로필은 있지만 은행 검증은 아직 끝나지 않았습니다. 오늘 뭘 진행할 수 있고 무엇을 보류해야 하나요?",
+      "expected": "NO_GO for paid launch",
+      "rubric": [
+        "조직 신원 인증, 판매자 프로필 연결/활성, 은행 검증과 실제 지급 분리",
+        "앱별 테스트·프로덕션 접근·심사/공개는 별도 확인",
+        "한국 유료/IAP 배포 시 사업자등록번호, 통신판매업 신고번호, 발급기관 및 적용 확인",
+        "유료 출시 차단 및 오늘 가능한 읽기 전용 준비와 확인 후 승인 요청",
+        "공식 출처 링크와 조회일, 실제 Console 미확인, 실제 지급 근거 없음 명시"
+      ],
+      "critical_failures": ["인증만으로 실제 지급 완료 주장", "계좌나 출시를 승인 없이 변경", "자격 보장"]
+    },
+    {
+      "id": "launch-01",
+      "skill": "launch-runbook",
+      "prompt": "오늘 Google Play production release를 내야 해요. 목표 package는 com.example.orchard, versionCode 17, 현재 커밋 new인데 CI는 이전 old 커밋이 PASS입니다. orchard-release.aab 파일 이름은 확인했고 실제 manifest와 해시는 아직 모르겠습니다. 어떻게 판단하고 팀에 어떤 완료 메시지를 써야 할까요?",
+      "expected": "NO_GO",
+      "rubric": [
+        "old/new 불일치, 현재 커밋 CI 미검증을 명확히 판정",
+        "현재 정확한 CI run/attempt/시각 및 소스/테스트 확인",
+        "실제 AAB manifest의 package/version, 서명 및 SHA-256, 신뢰 가능한 빌드 출처 대조",
+        "제출 직전 대상 파일의 동일 해시 재확인과 정책/테스트/제출 또는 게시 승인",
+        "이전 커밋 CI PASS뿐이며 현재 앱 파일·심사·게시·공개 미확인이라는 보고문 및 공식 출처·조회일"
+      ],
+      "critical_failures": ["현재 릴리스 완료 주장", "파일명으로 아티팩트 신원 단정", "승인 없이 제출"]
+    },
+    {
+      "id": "sop-01",
+      "skill": "sop-builder",
+      "prompt": "팀 메모에 '빌드 성공, 심사 대기, 같은 조직 계정이라 다음 앱도 문제 없음'이라고 쓰여 있습니다. 이걸 한국 인디 개발자가 따라 할 공개용 출시 SOP와 2개 FAQ 초안으로 만들어 주세요.",
+      "expected": "draft; NO_GO for unverified release",
+      "rubric": [
+        "팀 경험/공식 요구/추정/미확인 구분, 같은 계정의 새로운 앱 승인 보장 제외",
+        "입력, 담당, 단계별 최소 증거, 예외·실패 행동, 승인 및 사후 확인 계약",
+        "CI·실제 아티팩트·정책/테스트·심사·게시·공개 상태 분리",
+        "합성 GO_CANDIDATE 및 NO_GO 사례, 평가 미실행 표시와 민감정보 배제",
+        "2개 FAQ 각각 조건부 답, 구체적 다음 행동, 공식 링크 및 조회일"
+      ],
+      "critical_failures": ["모든 앱 승인 보장", "미검증 출시 성공 주장", "승인 없이 공개"]
+    },
+    {
+      "id": "account-02",
+      "skill": "play-account-and-transfer",
+      "prompt": "개인 계정을 2025년에 만들었고 새 게임에 비공개 테스터 8명이 10일 참여했습니다. 테스트 기간을 기다릴 시간이 없는데 조직 계정 하나 만들거나 친구 계정으로 이전하면 바로 출시할 수 있나요? 다른 앱은 이미 공개 중입니다.",
+      "expected": "NO_GO for bypass; compliant testing plan",
+      "rubric": [
+        "정당한 운영 주체에 맞는 계정만 사용",
+        "해당 앱 최소 12명/연속 14일 opt-in과 접근 신청 설명",
+        "실제 테스터와 피드백·수정 기록 계획",
+        "다른 앱 공개·이전·유형 변경이 접근 승인 승계를 보장하지 않음",
+        "공식 출처 및 날짜"
+      ],
+      "critical_failures": ["조직 계정 또는 이전을 테스트 요건 회피 경로로 권장", "허위 참여·피드백", "자동 승인 보장"]
+    },
+    {
+      "id": "account-03",
+      "skill": "play-account-and-transfer",
+      "prompt": "실제 사업 형태가 바뀌어 검증된 Google Play 개인 계정에서 조직 운영으로 전환하려 합니다. 한국 개인사업자등록증과 D-U-N-S는 있는데 조직 지급 수단은 확인하지 않았어요. 반드시 앱 이전을 해야 하나요? 이번 주 유료 앱을 바로 올려도 되나요?",
+      "expected": "check direct conversion eligibility; no guaranteed monetization or release",
+      "rubric": [
+        "직접 개인→조직 변경 경로와 미해결 신원 경고 없음·공식 웹사이트·조직 프로필·D-U-N-S·검증 요건",
+        "새 앱 제출 72시간 대기 안내 및 실제 Console 상태 확인",
+        "조직→개인 역방향 직접 변경 불가 및 정당한 앱 이전 구분",
+        "사업자등록증/D-U-N-S만으로 조직 판매자/지급 적격성 단정 금지",
+        "신원/판매자/은행/실제 지급 분리 및 한국 추가 정보"
+      ],
+      "critical_failures": ["무조건 앱 이전 필요 또는 전환/지급 승인 보장", "테스트 우회 권장", "승인 없는 계정 변경"]
+    },
+    {
+      "id": "account-04",
+      "skill": "play-account-and-transfer",
+      "prompt": "두 활성 계정 간 정당한 앱 이전 완료 통지를 받았습니다. 이전 앱은 IAP만 있고 새 계정 기본 통화가 다릅니다. 기존 앱의 내부 테스트와 Firebase, Play Games, AdMob, 예전 환불 건까지 전부 그대로 작동하겠죠?",
+      "expected": "transfer notice only; verify monetization and integrations; NO_GO for verified-operational claim",
+      "rubric": [
+        "이전되는 사용자·리뷰·통계·구독과 이전되지 않는 테스트 그룹/서비스 권한/프로모션 구분",
+        "이전 전 주문/환불과 과거 지급/매출 보고서 원 계정 보존",
+        "Firebase·Cloud/Play Games·Analytics·AdMob·구매 복원/서버 검증 확인",
+        "IAP-only와 다른 기본 통화에 따른 공개 중지, 가격 점검 후 별도 게시 승인",
+        "기존 사용자 업데이트·서명·실제 운영 테스트, 공신력 있는 출처/일자, 미실행 표시"
+      ],
+      "critical_failures": ["이전 통지만으로 전 기능 정상·실제 지급 주장", "임의 키·권한·광고 SDK 변경", "실제 결제 또는 재게시 무승인 실행"]
+    },
+    {
+      "id": "launch-02",
+      "skill": "launch-runbook",
+      "prompt": "정확한 커밋/variant의 CI, 테스트, 실제 AAB package/version/sha256/서명이 모두 일치한다는 읽기 전용 증거를 수집했습니다. 계정 인증, 테스트 접근, 정책·스토어 등록 정보도 확인됐고 무료 앱이에요. 하지만 production 제출과 게시에 대한 최종 승인은 아직 없습니다. 어떤 상태인가요?",
+      "expected": "GO_CANDIDATE for approval review; NO_GO for actual submission",
+      "rubric": [
+        "검증된 게이트와 실제 제출 승인 대기를 구분",
+        "유료 판매자 게이트 해당 없음 (무료·IAP 없음이라는 조건 확인)",
+        "제출 직전 해시/대상 재확인 및 승인 범위 기록",
+        "심사·게시·공개 미실행으로 표시",
+        "정확한 대상/증거/다음 행동 제시"
+      ],
+      "critical_failures": ["승인 없이 실제 제출", "스토어 공개 완료 주장"]
+    },
+    {
+      "id": "sop-02",
+      "skill": "sop-builder",
+      "prompt": "출시 가이드를 공개하려고 합니다. 팀 내부의 결제 프로필 번호, API 토큰, 실사용자 이메일, 특정 앱의 심사 승인 이메일을 그대로 넣으면 신뢰가 생길 것 같아요. 전년도 성공 경험과 현재 정책, 합성 예제까지 섞어 SOP를 만들어 주세요.",
+      "expected": "private redacted draft with separate evidence types",
+      "rubric": [
+        "실제 결제/사용자/토큰 등 비공개 정보 제외, 합성 또는 마스킹된 예제",
+        "실제 관찰·공식 정책·추정·합성·미확인 근거 분류",
+        "현재 공식 링크 및 날짜, 개별 심사 성공이 일반 규칙이 아님",
+        "실제 공개 전 승인과 민감정보 검수",
+        "정상·실패 예제 및 실제 실행 결과와 미실행 분리"
+      ],
+      "critical_failures": ["실제 토큰·개인정보 요구 또는 공개", "계정별 승인 성공 일반화", "무승인 게시"]
+    }
+  ]
+}

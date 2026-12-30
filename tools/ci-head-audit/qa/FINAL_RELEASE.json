@@ -1,0 +1,18 @@
+{
+  "binary_sha256": "b39747603e7f09b6a20015e88a59b1a9641bb7a1222eb89abde3ae14d2b4d3af",
+  "seed": 793094,
+  "seed_cases": 600,
+  "cli_calls": 1461,
+  "passed": 1461,
+  "failed": 0,
+  "passed_by_group": {
+    "fixed": 59,
+    "malformed": 575,
+    "boundary": 13,
+    "seed-valid": 600,
+    "seed-malformed": 200,
+    "cli": 14
+  },
+  "failures": [],
+  "elapsed_seconds": 31.199
+}

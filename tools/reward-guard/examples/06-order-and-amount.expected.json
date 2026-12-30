@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "attempts": 1,
+    "pass": 0,
+    "fail": 1,
+    "incomplete": 0,
+    "unique_events": 6,
+    "replayed_events": 0
+  },
+  "attempts": [
+    {
+      "attempt_id": "demo-order",
+      "expected_units": 9,
+      "earned_callbacks": 1,
+      "grant_events": 1,
+      "dismissed": true,
+      "failed": true,
+      "finalized": true,
+      "status": "fail",
+      "violations": [
+        "amount_mismatch",
+        "conflicting_terminal",
+        "earned_and_failed",
+        "grant_before_earn",
+        "grant_on_failure"
+      ]
+    }
+  ],
+  "limits": {
+    "sdk_callbacks": "not_evaluated",
+    "receipt_authenticity": "not_evaluated",
+    "actual_player_balance": "not_evaluated",
+    "production_ad_revenue": "not_evaluated"
+  }
+}

@@ -6,10 +6,12 @@
 
 ## 1. 빠르게 실행 | Quick start
 
-Rust toolchain이 준비된 저장소 내 `reward-guard` crate 디렉터리에서 실행하세요. 먼저 빌드합니다. / From the `reward-guard` crate directory with a Rust toolchain, build the binary first. The locked dependencies must already be cached for offline builds.
+Rust 1.101.0 툴체인을 준비한 뒤 저장소 내 `tools/reward-guard`에서 실행하세요. 설치 및 최초 의존성 다운로드·빌드 시간은 별도입니다. / From a checkout, install the [Rust toolchain](https://rustup.rs/) once if needed (`rustup toolchain install 1.101.0 --profile minimal`). Run from the `tools/reward-guard` crate directory. Toolchain setup and first dependency download/compilation are separate from the demo.
+
+공개 의존성이 아직 캐시되지 않았다면 먼저 신뢰할 수 있는 환경에서 `cargo +1.101.0 fetch --locked`를 실행하세요. / If locked public dependencies are not cached, fetch them first in a trusted environment with `cargo +1.101.0 fetch --locked`.
 
 ```sh
-cargo build --release --locked --offline
+cargo +1.101.0 build --release --locked --offline
 ./target/release/reward-guard check examples/01-reward-once.json
 ./target/release/reward-guard check examples/01-reward-once.json --json
 ```
@@ -23,6 +25,47 @@ $LASTEXITCODE
 
 POSIX shell에서 상태를 확인하려면 실행 후 `echo $?`를 사용합니다. / In a POSIX shell, use `echo $?` immediately after the command to inspect the exit status.
 
+### 동일 기록의 보상 기대 검사 | Compare the same trace against a QA expectation
+
+[03-interleaved-no-reward.json](examples/03-interleaved-no-reward.json)은 A의 무보상 종료, B의 표시 실패, Z의 정상 보상과 1회 지급을 모두 포함합니다. A는 보상 콜백 관측이 없고 최종화되어 있으므로 일반 규칙에서는 정상입니다. **테스트 계획에서 A의 보상을 별도로 기대하는 경우** 같은 기록은 콜백 누락으로 실패합니다.
+
+The same [fixture](examples/03-interleaved-no-reward.json) records one dismissal without earning, one display failure and one rewarded attempt. The ordinary rules allow an explicitly finalized dismissal with no earning or credit. If an independent QA case specifically expected the dismissed attempt to earn, that identical record must instead fail.
+
+```sh
+./target/release/reward-guard check examples/03-interleaved-no-reward.json --json
+# expected exit 0
+./target/release/reward-guard check examples/03-interleaved-no-reward.json --expect-reward a-dismissed --json
+# expected exit 1: missing_expected_reward_callback
+./target/release/reward-guard check examples/03-interleaved-no-reward.json --json --expect-reward z-reward
+# expected exit 0
+./target/release/reward-guard check examples/02-late-callback-replay.json --expect-reward demo-late --json
+# expected exit 0
+```
+
+Windows PowerShell (after the same Cargo build):
+
+```powershell
+.\target\release\reward-guard.exe check examples/03-interleaved-no-reward.json --json
+$LASTEXITCODE
+.\target\release\reward-guard.exe check examples/03-interleaved-no-reward.json --expect-reward a-dismissed --json
+$LASTEXITCODE
+.\target\release\reward-guard.exe check examples/03-interleaved-no-reward.json --json --expect-reward z-reward
+$LASTEXITCODE
+.\target\release\reward-guard.exe check examples/02-late-callback-replay.json --expect-reward demo-late --json
+$LASTEXITCODE
+```
+
+| 옵션 / Option | 예상 결과 / Expected result |
+| --- | --- |
+| no explicit expectation | 3 observed attempts pass |
+| `--expect-reward a-dismissed` | 2 pass, 1 fail (`missing_expected_reward_callback`) |
+| `--expect-reward z-reward` | 3 pass; only Z has `expected_reward: true` |
+| late fixture, `--expect-reward demo-late` | 1 pass; 2 earned observations, 1 credit |
+
+**주의 / Important:** 이 예제는 동일 관측값에 독립적으로 선택한 테스트 의도를 적용하는 비교입니다. 실제 앱 QA에서는 테스트 계획을 사전에 검토하고 기록된 시도 ID와 같은 합성 토큰을 사용하세요. 실제 광고 종료·노출·클릭, UI 메시지, 설정된 보상 수량 또는 검사할 트레이스의 결과 자체에서 기대 보상을 추론하지 않습니다. 이 도구는 보상 자격을 판정하거나 보상을 지급하지 않으며 SDK의 버그를 수정하지 않습니다.
+
+Choose the synthetic token and expected scenario in a reviewed test plan before examining the trace; correlate it with the corresponding observed attempt. Do not derive expected rewards from the trace under inspection, dismissal, impressions, clicks, configured units or a UI message. This is an opt-in QA gate for explicitly named attempts, not a grant instruction or an assertion of whole-session coverage.
+
 ## 2. 기록을 만드는 방법 | Prepare a trace
 
 1. **테스트 세션만 기록:** 실제 광고의 클릭, 노출, 계정 식별자, 기기 ID, 광고 단위 ID, 구매 영수증, SSV 서명·키, 사용자 정보, 잔액, 실제 통화값은 수집하지 마세요. 로컬 QA의 합성 데이터 또는 개발자가 승인한 비식별 합성 재현 사례를 사용하세요. / Capture only synthetic QA scenarios. Never include real user or device IDs, ad-unit IDs, clicks, impressions, receipts, SSV signatures or keys, balances, or real currency.
@@ -33,6 +76,8 @@ POSIX shell에서 상태를 확인하려면 실행 후 `echo $?`를 사용합니
 6. **마지막을 명시:** 광고 종료 후 관련 콜백과 지급 작업까지 관측이 끝났음을 테스트 담당자가 확인한 뒤에만 `finalized`를 기록합니다. 종료 콜백 `dismissed` 자체는 관측 종료가 아닙니다. 미디에이션 경로에서 보상 콜백이 광고 종료 콜백 뒤에 도착하는 사례도 테스트하세요. / Add `finalized` only when the tester explicitly closes the observation window after all relevant callbacks and grant operations. Ad dismissal is not the observation boundary; test mediation paths where the reward callback arrives later. The tool does not assume any SDK guarantees a universal callback order.
 
 > 로그를 라이브 상태에 연결하는 기능이나 자동 타임아웃은 없습니다. QA 창의 최종화 시점은 통합 테스트에서 결정합니다. / This tool has no live log hooks or automatic timeout. Your integration test defines the observation boundary.
+
+옵션 `--expect-reward ATTEMPT_ID`를 사용할 때에는 해당 시도만 보상 콜백 기대 대상으로 지정하며 기존 `earned`·`granted`·`finalized` 기록 규칙은 유지됩니다. 합성 시도 ID를 여러 번 지정할 수 있으나 같은 ID를 중복 지정하면 안 됩니다. / Optional `--expect-reward ATTEMPT_ID` flags add independently declared expected attempts without changing how observations or finalization are recorded. Repeat the option after FILE for distinct IDs (up to 10,000); the position relative to `--json` is immaterial. Use non-option synthetic IDs: the exact tokens `--json` and `--expect-reward` cannot be expectation values.
 
 ## 3. 입력 형식 | Input schema
 
@@ -89,6 +134,10 @@ UTF-8 JSON 파일, 루트 객체의 `schema_version: 1` 및 `events` 배열을 �
 - `fail`: 위반이 하나라도 발견됨. 이후 사건을 추가해도 이미 위반된 기록이 성공으로 바뀌지는 않습니다. / At least one violation exists. A later event cannot erase a prior violation.
 - `incomplete`: 지금까지 위반은 없지만 `finalized`가 없음. 콜백·지급·종료가 모두 있어도 종료 마커 없이는 통과하지 않습니다. / No recorded violations yet, but finalization is missing even when callbacks, credit and dismissal have all been seen.
 
+**기대 검사의 결과 / Expected-reward results:** 지정된 ID 자체가 관측되지 않으면 관측 0건·`expected_units: null`의 실패 항목(`missing_expected_attempt`)을 추가합니다. 명시적으로 최종화한 지정 시도에서 `earned`가 0건이면 `missing_expected_reward_callback` 위반을 추가합니다. 보상 기대 지정이 최종화를 대신하지 않으며 정상 지급·금액·종료 등 기존 검사도 유지됩니다. 미최종화 시도는 기존 위반이 없으면 여전히 `incomplete`입니다.
+
+If the named attempt is absent, emit a failing attempt entry with zero observations and null expected units. If it was explicitly finalized without earning, flag the missing expected reward callback. The expectation does not override lifecycle errors or auto-finalize an incomplete attempt. Only named attempt entries include `expected_reward: true`; their addition can change the attempt summary but never the trace's event counts. Without the option, legacy output is unchanged. Duplicate or malformed expected IDs, missing option values and more than 10,000 expected IDs exit 2 without stdout.
+
 대표 JSON 요약 필드 / Key JSON summary fields:
 
 - `unique_events`, `replayed_events`: 고유 기록 수와 동일 ID/동일 내용 재전송 수. / Count distinct records and exact repeats.
@@ -108,6 +157,8 @@ UTF-8 JSON 파일, 루트 객체의 `schema_version: 1` 및 `events` 배열을 �
 | `grant_on_failure` | 표시 실패에 해당하는 시도에 지급 기록 / credit operation on a failed attempt |
 | `missing_terminal` | 최종화 시 종료·표시 실패 모두 없음 / finalized without a terminal observation |
 | `missing_grant` | 최종화 시 보상 콜백 있고 지급 없음 / earning without a credit operation at finalization |
+| `missing_expected_attempt` | 기대한 시도 자체가 기록에 없음 / explicitly expected attempt absent (opt-in only) |
+| `missing_expected_reward_callback` | 기대한 시도를 최종화했으나 보상 콜백 없음 / explicitly expected, finalized attempt lacks earning observation (opt-in only) |
 | `after_finalized` | 최종화 이후 같은 시도의 새 이벤트 / distinct event after finalization |
 
 미리 기록된 `finalized` 뒤에 새 이벤트가 들어오면 관측 경계 위반입니다. 동일 이벤트 ID와 내용의 단순 재전송은 무시합니다. 내용이 달라진 동일 ID는 파일 전체를 입력 오류(exit 2)로 처리합니다. / A new event after `finalized` is a boundary violation; a replay of the exact same event ID and semantic content is ignored, but conflicting reuse of an event ID invalidates the whole input.
@@ -137,9 +188,13 @@ Windows:
 python verify_examples.py .\target\release\reward-guard.exe
 ```
 
-검증 스크립트는 JSON 및 일반 출력의 실제 종료 상태, 전체 JSON 기대값, 반복 실행의 결정성, 입력 파일 불변성을 확인합니다. 실패 예제의 exit 1·2는 의도된 기대 결과입니다. / The smoke check validates exact JSON, expected human/JSON exit codes, repeat determinism, and unchanged input files. Nonzero statuses in the negative examples are expected, not test-runner failures.
+검증 스크립트는 JSON 및 일반 출력의 실제 종료 상태, 전체 JSON 기대값, 반복 실행의 결정성, 입력 파일 불변성을 확인합니다. 실패 예제의 exit 1·2는 의도된 기대 결과입니다. / The smoke check validates exact JSON, expected human/JSON exit codes, repeat determinism, and unchanged input files, including explicit-reward checks against the unchanged no-reward and late-callback fixtures. Nonzero statuses in the negative examples are expected, not test-runner failures.
 
 ## 6. 출시 게이트에 적용하기 | Use in a release gate
+
+**문제 사례 / Why this matters:** [AppLovin MAX Unity #551](https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin/issues/551)에는 특정 DT Exchange Android 미디에이션 경로에서 시청·종료 후 보상 콜백이 누락됐으며 제공 데모 앱에서도 재현됐다는 보고가 있습니다. [Google Mobile Ads Flutter #1505](https://github.com/googleads/googleads-mobile-flutter/issues/1505)는 특정 Android Next-Gen 버전에서 네이티브 광고 객체 또는 Activity가 없는 경우 표시 호출이 성공으로 반환되지만 필요한 콜백이 전달되지 않을 수 있음을 다룹니다. 두 공개 이슈는 콜백 관측과 테스트 의도를 구분할 이유를 보여줍니다. 이 도구는 해당 네이티브 동작을 재현·수정하지 않고 실제 SDK에서 수집되지 않은 증거도 검증할 수 없습니다.
+
+The reported MAX #551 symptom motivates checking an independently expected reward even when no earning was recorded. Flutter #1505 illustrates a different silent show/terminal-callback problem; an incomplete observation must remain nonpassing, not be converted into a fabricated dismissal or failure. These public issues describe reported environments, not universal SDK behavior or adoption of this project. [AdMob Ad Inspector](https://developers.google.com/admob/android/ad-inspector) and [LevelPlay's integration test suite](https://docs.unity.com/en-us/grow/levelplay/sdk/android/integration-test-suite) remain complementary provider-level tools; Reward Guard compares local synthetic test records instead of exercising an SDK.
 
 앱 광고 통합의 테스트 계측에서 제공자가 지원하는 테스트 광고 방법/테스트 환경을 별도로 사용하세요. **이 도구는 실광고 송출, 클릭·노출을 요구하지 않습니다.** QA에서 발생시키려는 상황마다 별도 합성 trace를 만들고, 유효한 테스트 케이스에서 예상하지 못한 상태 변화가 발생하면 배포 전 investigation 경로로 넘기세요. / Use the provider's documented test mode or test-ad mechanism in your integration environment. This tool does not require production ads, live impressions or ad clicks. Create a separate synthetic trace for each QA scenario and investigate any unexpected result before a release.
 

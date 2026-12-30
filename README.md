@@ -48,7 +48,7 @@ The same original, unsigned fixture matches one reviewed plan and fails the wron
 | Play 앱 이전 | 배치·패키지별 접수·승인·완료·7개 사후 확인 기록 구분 |
 | 스토어 알림 | 같은 스레드의 별개 통지와 같은 Apple 제출의 중복 이슈 통지 구분 |
 | Play 수수료 | 지원 earnings CSV에서 구분값·부호 금액·환불/조정을 보존 |
-| 게임 보상 QA | 보상형 광고의 콜백 순서·중복 지급·보상 누락을 합성 기록으로 검증 |
+| 게임 보상 QA | 보상형 광고의 콜백 순서·중복 지급·보상 누락 및 사전 지정한 시도의 보상 콜백 누락을 합성 기록으로 검증 |
 | 심사 접근·신고 | 위치 제한 익명 채팅 앱의 실제 테스트 경로와 빌드 다이제스트·정규화된 증거 체크리스트; 실제 정책 승인과 구분 |
 | 운영 | SOP·FAQ·출시 런북; 독립 리뷰, 승인대기와 미검증 표시 |
 
@@ -96,6 +96,25 @@ python3 skills/store-review-access/scripts/check_evidence.py skills/store-review
 ```
 
 Windows에서 Python 실행 명령이 다르면 `py -3` 또는 `python`을 사용하세요. 종료 0은 로컬 기록 형식과 필수 항목/해시 일치만; 실제 신고·심사 승인·정책 준수 증명이 아닙니다. [시작 가이드](skills/store-review-access/SKILL.md)에서 9개 항목과 증거 수집 경계를 확인하세요.
+
+### 보상형 광고: 같은 기록, 두 가지 기대 / Reward QA: same trace, two expectations
+
+Rust 준비 후 `tools/reward-guard`에서 아래 세 명령을 실행하세요. 처음에는 공개 의존성 다운로드와 빌드 시간이 필요할 수 있습니다. / From `tools/reward-guard` after Rust setup (first dependency fetch/build may take longer):
+
+```sh
+cargo +1.101.0 build --locked --release
+./target/release/reward-guard check examples/03-interleaved-no-reward.json --json
+./target/release/reward-guard check examples/03-interleaved-no-reward.json --expect-reward a-dismissed --json
+```
+
+| 같은 합성 파일 / Same synthetic file | 예상 종료 / Expected exit |
+| --- | --- |
+| 보상 기대 미지정 / no explicit expectation | **0** — 종료만 관찰된 시도 허용 / dismissal without earning is allowed |
+| 별도 QA 계획에서 `a-dismissed`의 보상을 기대 / QA expects reward for `a-dismissed` | **1** — `missing_expected_reward_callback` |
+
+기대 시도 ID는 결과를 보기 전에 독립적으로 검토한 테스트 케이스에서 정하세요. 종료 콜백만으로 정상 보상을 추론하거나 시험 기록을 수정하지 않습니다. 지정하지 않은 시도에는 기존 규칙이 적용됩니다. 테스트 계정·광고 SDK·실광고·지급은 필요하지 않습니다. Windows 명령, 늦게 도착한 정상 보상, 기대 시도 미관측 및 입력 계약은 [Reward Guard guide](tools/reward-guard/GUIDE.md)를 확인하세요.
+
+Choose the expected attempt token in an independently reviewed synthetic QA case, not from the trace result. Neither option changes the trace or proves actual reward eligibility, SDK behavior, credit, or full-session coverage. See the [Reward Guard guide](tools/reward-guard/GUIDE.md).
 
 ### 상세 도구 설명
 
